@@ -9,8 +9,8 @@ Building an app with it? Read [docs.md](docs.md).
 Load Basecoat, then Marconi. From jsDelivr, pinned to a version:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/akalsey/marconi@v1.0.0/marconi.css">
-<script src="https://cdn.jsdelivr.net/gh/akalsey/marconi@v1.0.0/marconi.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/akalsey/marconi@v0.9.0/marconi.css">
+<script src="https://cdn.jsdelivr.net/gh/akalsey/marconi@v0.9.0/marconi.js"></script>
 ```
 
 Or copy `marconi.css`, `marconi.js` and `fonts/` into the app, side by side. With Tailwind, import it after Basecoat:
@@ -34,7 +34,7 @@ The UI is Basecoat with the Marconi theme. Before UI work, read https://github.c
 1. Edit `tokens.json` for values, or `src/marconi.css` for rules.
 2. Run `npm run build`. It needs Node and nothing else. It stops if a color change makes text too faint to read.
 3. Open `check.html` and look it over in light and dark.
-4. For a release, raise the version in `package.json`, build, commit, and tag it: `git tag v1.0.1 && git push --tags`.
+4. For a release, raise the version in `package.json`, build, commit, and tag it: `git tag v0.9.1 && git push --tags`.
 
 Never edit `marconi.css` directly. The build overwrites it.
 
