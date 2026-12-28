@@ -1,18 +1,16 @@
-/* Marconi.tape(name) returns an SVG that spells the name in Morse code: dots and lines. */
+/* Marconi.tape(name) returns a full-width line with dots on it, spaced by the name. */
 window.Marconi=(function(){
   var C={a:'.-',b:'-...',c:'-.-.',d:'-..',e:'.',f:'..-.',g:'--.',h:'....',i:'..',j:'.---',k:'-.-',l:'.-..',m:'--',n:'-.',o:'---',p:'.--.',q:'--.-',r:'.-.',s:'...',t:'-',u:'..-',v:'...-',w:'.--',x:'-..-',y:'-.--',z:'--..',0:'-----',1:'.----',2:'..---',3:'...--',4:'....-',5:'.....',6:'-....',7:'--...',8:'---..',9:'----.','.':'.-.-.-','-':'-....-'};
+  // The name in Morse code, letters run together: a stretch of dashes is bare line, a stretch of dots is one dot.
   function tape(name){
-    var x=0,o='';
-    String(name).trim().toLowerCase().split('').forEach(function(ch){
-      if(ch===' '){x+=20;return}
-      if(!C[ch])return;
-      C[ch].split('').forEach(function(m){
-        if(m==='.'){o+='<circle cx="'+(x+5)+'" cy="5" r="5"/>';x+=15}
-        else{o+='<rect x="'+x+'" y="2.5" width="30" height="5"/>';x+=35}
-      });
-      x+=15;
+    var x=0,o='',m=String(name).toLowerCase().split('').map(function(ch){return C[ch]||''}).join('')||'-';
+    m+=m.slice(-1)==='.'?'-':'.';
+    m.match(/-+|\.+/g).forEach(function(r){
+      if(r.charAt(0)==='.'){o+='<circle cx="'+(x+3.5)+'" cy="3.5" r="3.5"/>';x+=1+6*r.length}
+      else x+=14*r.length;
     });
-    return '<svg class="marconi-tape" viewBox="0 0 '+Math.max(x-20,10)+' 10" preserveAspectRatio="xMinYMid meet" fill="currentColor" aria-hidden="true">'+o+'</svg>';
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+x+'" height="7"><rect y="3" width="'+x+'" height="1"/>'+o+'</svg>';
+    return '<span class="marconi-tape" aria-hidden="true" style="--tape:url(&quot;data:image/svg+xml,'+encodeURIComponent(svg)+'&quot;)"></span>';
   }
   return {tape:tape};
 })();
