@@ -1,12 +1,45 @@
 # Marconi
 
-A theme for Basecoat and other shadcn-style kits.
+A theme for [Basecoat](https://basecoatui.com). Basecoat is the component library; Marconi sets the colors, type and edges, and adds a few small pieces.
 
-1. Copy `marconi.css` and `fonts/` into the app, side by side.
-2. Load Basecoat, then `marconi.css`.
-3. For the dotted line under the app's name, load `marconi.js` and call `Marconi.tape("Name")`.
-4. For dark, put `class="dark"` on `html`.
+Building an app with it? Read [docs.md](docs.md).
 
-`example.html` is a working screen. It fetches Basecoat 1.4.5 from a CDN, so it needs a connection. `icons/` has 45 Lucide icons at the thinner stroke.
+## Use it
 
-Keep the license files with the fonts and icons: `fonts/OFL.txt` and `icons/LICENSE.txt`.
+Load Basecoat, then Marconi. From jsDelivr, pinned to a version:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/akalsey/marconi@v1.0.0/marconi.css">
+<script src="https://cdn.jsdelivr.net/gh/akalsey/marconi@v1.0.0/marconi.js"></script>
+```
+
+Or copy `marconi.css`, `marconi.js` and `fonts/` into the app, side by side. With Tailwind, import it after Basecoat:
+
+```css
+@import "tailwindcss";
+@import "basecoat-css";
+@import "./marconi.css";
+```
+
+For dark mode, put `class="dark"` on `html`.
+
+To point a coding agent at it, put this in the app's `CLAUDE.md` or `AGENTS.md`:
+
+```
+The UI is Basecoat with the Marconi theme. Before UI work, read https://github.com/akalsey/marconi/blob/main/docs.md
+```
+
+## Change it
+
+1. Edit `tokens.json` for values, or `src/marconi.css` for rules.
+2. Run `npm run build`. It needs Node and nothing else. It stops if a color change makes text too faint to read.
+3. Open `check.html` and look it over in light and dark.
+4. For a release, raise the version in `package.json`, build, commit, and tag it: `git tag v1.0.1 && git push --tags`.
+
+Never edit `marconi.css` directly. The build overwrites it.
+
+`example.html` is a whole sample screen. Both pages fetch Basecoat 1.4.5 from a CDN.
+
+## Licenses
+
+MIT. The fonts and icons carry their own: `fonts/OFL.txt` and `icons/LICENSE.txt`. Keep them with the files.

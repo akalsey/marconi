@@ -1,0 +1,175 @@
+# Using Marconi
+
+Basecoat is the component library. Marconi is a theme over it, plus a few small pieces Basecoat doesn't have. For markup and behavior, use the [Basecoat docs](https://basecoatui.com). This file covers only what Marconi adds or changes.
+
+## Rules for apps
+
+- Write Basecoat markup. Check there before making a component.
+- Set colors with the variables below. Never write a hex value in an app.
+- One main button to a screen, and one destructive alert.
+- Corners are square. Only dots, radio buttons, and switch and slider handles are round.
+- No shadows or gradients. Separate things with space first, then a hairline, then a card. Don't put a card in a card.
+- Sentence case everywhere. The app's name in the sidebar is the one place for capitals.
+- When all is well, a screen has no color but the main button. Color beyond that means something.
+
+## Dark mode
+
+Put `class="dark"` on `html`. Every color has a dark value, so apps need no dark rules of their own. Light mode is green-black on white with a dark green sidebar. Dark mode is neutral charcoal.
+
+## What Marconi adds
+
+### App name
+
+```html
+<div class="marconi-app"><strong>Garden</strong><span id="tape"></span></div>
+<script>document.getElementById('tape').outerHTML = Marconi.tape('Garden')</script>
+```
+
+Goes in the sidebar's `header`. `Marconi.tape()` is in `marconi.js` and returns a line whose dots are spaced by the name, so each app's is its own. It's decoration, so always show the name as text too. If the app sets a content security policy, `img-src` has to allow `data:`.
+
+### Page header
+
+```html
+<div class="marconi-page"><h1>Overview</h1><p>Sunday, December 27</p><div><button class="btn">Add job</button></div></div>
+```
+
+First thing in `main`. The last element moves to the right, so put the buttons in one `div`.
+
+### Status
+
+```html
+<span class="marconi-status" data-state="soon">Due soon</span>
+```
+
+| `data-state` | Mark | Use for |
+|---|---|---|
+| none | solid dot | live, running, done |
+| `open` | hollow dot | draft, scheduled, waiting |
+| `soon` | outlined `warning` dot | due soon, running low |
+| `fail` | `destructive` dot, bold word | failed, overdue, offline |
+| `off` | short line | off, skipped, archived |
+
+Always include the word. There is no green for "good".
+
+### Stat
+
+```html
+<div class="card" data-size="sm"><section class="marconi-stat"><span>Rain in 7 days</span><b>0.4 in</b><small>Watering is on</small></section></div>
+```
+
+The last line compares, limits or dates the figure.
+
+### Score
+
+```html
+<span class="marconi-score" role="img" aria-label="3 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><b>3</b></span>
+```
+
+For ratings people give, always out of 8. For anything measured, use a number or Basecoat's `progress`.
+
+### Small ones
+
+- `.num` on table heads and cells aligns numbers right.
+- `data-variant="warning"` on a `badge`.
+- `--warning`, `--warning-foreground` and `--destructive-foreground` aren't in the shadcn set.
+
+## What Marconi changes in Basecoat
+
+- **Edges:** radius is 0, including badges, checkboxes, switches and progress bars. Shadows are off.
+- **Focus:** a solid 2px outline on everything, in place of Basecoat's soft ring.
+- **Destructive buttons and badges:** solid. Basecoat's tint is too faint in these colors.
+- **Tables:** a tinted head with a 2px rule under it, and figures that line up.
+- **Sidebar:** a dot marks the link with `aria-current="page"`. The column is dark in both themes.
+- **Sliders and progress:** a thin line.
+- **Text:** `text-sm` is 15px and `text-xs` is 13px, up from 14 and 12.
+- **Touch screens:** default buttons and sidebar links are at least 44px tall.
+
+Use `data-variant="line"` for tabs. The boxed version isn't styled to match.
+
+## Icons
+
+Lucide. `icons/` has a starter set; take others from [lucide.dev](https://lucide.dev). Paste the SVG inline and keep its `lucide` class: the theme finds it and thins the stroke from 2 to 1.5. No helper is needed.
+
+Icons take the color of the text beside them. Basecoat sizes the ones inside its components. For icons elsewhere, use `marconi-size-xs`, `-sm`, `-md` or `-lg` (12, 16, 24, 32px). An icon with no word needs an `aria-label`.
+
+## Tokens
+
+Made from `tokens.json` by the build. Don't edit this part by hand.
+
+The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
+
+<!-- tokens:start -->
+### Colors
+
+| Variable | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--background` | `#ffffff` | `#1b1b1b` | The page. |
+| `--foreground` | `#233718` | `#f1f1ee` | Text and heavy rules on background, card, popover and muted. |
+| `--card` | `#ffffff` | `#242424` | Cards, on background. |
+| `--card-foreground` | `#233718` | `#f1f1ee` | Text on card. |
+| `--popover` | `#ffffff` | `#2b2b2b` | Dialogs, menus, toasts. |
+| `--popover-foreground` | `#233718` | `#f1f1ee` | Text on popover. |
+| `--primary` | `#077199` | `#1da8e7` | The main button, links, checked controls. One main button per screen. |
+| `--primary-foreground` | `#ffffff` | `#121212` | Text on primary. |
+| `--secondary` | `#e2faee` | `#353535` | Secondary buttons and table heads. |
+| `--secondary-foreground` | `#233718` | `#f1f1ee` | Text on secondary. |
+| `--muted` | `#f2fbf6` | `#2b2b2b` | Quiet fills: row hover, code. |
+| `--muted-foreground` | `#55664c` | `#b3b3ae` | Help text, dates, captions on background, card, popover, muted and secondary. |
+| `--accent` | `#e2faee` | `#353535` | Hover and open states in menus and lists. |
+| `--accent-foreground` | `#233718` | `#f1f1ee` | Text on accent. |
+| `--destructive` | `#d13c23` | `#ec997a` | The one thing that needs the reader: an error, a failure, a delete. Text on background and card only. |
+| `--destructive-foreground` | `#ffffff` | `#121212` | Text on a solid destructive fill. An addition to the shadcn set. |
+| `--warning` | `#cc9449` | `#dea954` | Due soon. A fill with a foreground outline, never text. An addition to the shadcn set. |
+| `--warning-foreground` | `#233718` | `#121212` | Text on warning. An addition to the shadcn set. |
+| `--border` | `#c3d6ca` | `#3d3d3d` | Card edges, row dividers, progress track. Too faint to carry meaning alone. |
+| `--input` | `#718069` | `#8a8a8a` | Edges of fields, checkboxes and switches that are off. |
+| `--ring` | `#077199` | `#1da8e7` | The focus outline. |
+| `--chart-1` | `#077199` | `#1da8e7` | First chart series, and the only color of a one-series chart. |
+| `--chart-2` | `#c07719` | `#c07719` | Second series. |
+| `--chart-3` | `#19998c` | `#19998c` | Third series. |
+| `--chart-4` | `#771999` | `#9772c1` | Fourth series. |
+| `--chart-5` | `#6da544` | `#6da544` | Fifth series. Just under 3:1 on white, so print its value beside it. |
+| `--sidebar` | `#233718` | `#121212` | The navigation column. Dark in both themes. |
+| `--sidebar-foreground` | `#e2faee` | `#f1f1ee` | Text and icons on sidebar. |
+| `--sidebar-primary` | `#acebe0` | `#1da8e7` | The dot on the current page. |
+| `--sidebar-primary-foreground` | `#172410` | `#121212` | Text on sidebar-primary. |
+| `--sidebar-accent` | `#3b5130` | `#2b2b2b` | Hovered and current item in the sidebar. |
+| `--sidebar-accent-foreground` | `#e2faee` | `#f1f1ee` | Text on sidebar-accent. |
+| `--sidebar-border` | `#3b5130` | `#2b2b2b` | Dividers in the sidebar. |
+| `--sidebar-ring` | `#acebe0` | `#1da8e7` | Focus outline in the sidebar. |
+
+### Type
+
+| Variable | Size | Weight | Use |
+| --- | --- | --- | --- |
+| `--type-stat` | 42px | 750 | The figure in a stat card. |
+| `--type-page-title` | 26px | 750 | The h1 of a screen. Sentence case. |
+| `--type-app-name` | 26px | 800 | The app name at the top of the sidebar. The only capitals. |
+| `--type-section` | 16px | 650 | Card, dialog and section titles. |
+| `--type-body` | 15px | 400 | Everything else: tables, forms, menus. This is Basecoat's text-sm. |
+| `--type-label` | 15px | 550 | Buttons and field labels. |
+| `--type-small` | 13px | 450 | Badges, dates, captions. The smallest size. This is Basecoat's text-xs. |
+| `--type-code` | 13px | 450 | Commands, IDs, log lines. |
+
+### Space, edges and icons
+
+| Variable | Value | Use |
+| --- | --- | --- |
+| `--radius` | `0px` | Everything with an edge. Basecoat derives its other radii from this. |
+| `--radius-dot` | `999px` | Dots, radio buttons, and switch and slider handles. Never a whole button or badge. |
+| `--space-1` | `4px` | Between a dot and its word. |
+| `--space-2` | `6px` | Between related buttons. |
+| `--space-3` | `10px` | Between a stat and its caption. |
+| `--space-4` | `16px` | Between cards. Page gutter on phones. |
+| `--space-5` | `26px` | Page gutter on a desktop. Between a page header and its content. |
+| `--space-6` | `42px` | Between major sections of a screen. |
+| `--rule-hair` | `1px` | Dividers, borders, and icon strokes at 16px. |
+| `--rule-mid` | `2px` | Under a table head, under the current tab, focus outline, slider track. |
+| `--rule-heavy` | `5px` | Progress bars and the top of a page header. |
+| `--icon-xs` | `12px` | Inside badges and extra-small buttons. |
+| `--icon-sm` | `16px` | Buttons, menus, sidebar, tables, alerts. The usual size. |
+| `--icon-md` | `24px` | Empty states and dialog headings. |
+| `--icon-lg` | `32px` | A sign-in or error screen, once. |
+| `--icon-stroke` | `1.5` | 16px and up. |
+| `--icon-stroke-xs` | `2` | 12px only, so the line still comes out at 1px. |
+<!-- tokens:end -->

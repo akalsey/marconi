@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Marconi check page</title>
+<script>if (location.hash === '#dark') document.documentElement.classList.add('dark')</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+<link rel="stylesheet" href="marconi.css">
+<script src="marconi.js"></script>
+<style>
+main { max-width: 760px; margin: auto; padding: 0 16px 42px; display: grid; gap: 26px; }
+main > * { min-width: 0; }
+section > h2 { font: var(--type-section); margin: 0 0 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+section > .row + .row { margin-top: 16px; }
+.row .field { width: auto; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 16px; margin: 0; padding: 0; list-style: none; font: var(--type-small); }
+.swatches li { display: flex; align-items: center; gap: 6px; }
+.swatches i { flex: none; width: 26px; height: 26px; border: 1px solid var(--border); }
+.type { display: grid; gap: 10px; }
+.type p { margin: 0; }
+.side { position: relative; height: 210px; max-width: 256px; transform: translate(0); }
+.side .sidebar, .side .sidebar > nav { display: flex !important; translate: 0 !important; transform: none !important; }
+.side .sidebar > nav { position: absolute; inset: 0; width: 100%; height: 100%; }
+#both { display: none; }
+.both main { display: none; }
+.both #both { display: grid; grid-template-columns: 1fr 1fr; height: 100vh; }
+#both iframe { width: 100%; height: 100%; border: 0; }
+</style></head><body>
+<div id="both"></div>
+<main>
+<div class="marconi-page"><h1>Marconi check page</h1><p>Only what Marconi adds or changes</p><div><button class="btn" data-variant="outline" data-show="light">Light</button><button class="btn" data-variant="outline" data-show="dark">Dark</button><button class="btn" data-show="both">Both</button></div></div>
+<p>After a change, look this over in both themes. Run the pointer over it for hover, then press Tab through it for focus.</p>
+<section><h2>Buttons</h2>
+<div class="row"><button class="btn">Main</button><button class="btn" data-variant="secondary">Secondary</button><button class="btn" data-variant="outline">Outline</button><button class="btn" data-variant="ghost">Ghost</button><button class="btn" data-variant="destructive">Destructive</button></div><div class="row"><button class="btn" disabled>Main</button><button class="btn" data-variant="secondary" disabled>Secondary</button><button class="btn" data-variant="outline" disabled>Outline</button><button class="btn" data-variant="ghost" disabled>Ghost</button><button class="btn" data-variant="destructive" disabled>Destructive</button></div><div class="row"><button class="btn" data-size="sm"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>Small</button><button class="btn"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>Default</button><button class="btn" data-size="lg"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>Large</button><button class="btn" data-variant="outline" data-size="icon" aria-label="Refresh"><svg aria-hidden="true" class="lucide lucide-refresh-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /> </svg></button></div>
+</section>
+<section><h2>Status and badges</h2>
+<div class="row"><span class="marconi-status">Live</span><span class="marconi-status" data-state="open">Draft</span><span class="marconi-status" data-state="soon">Due soon</span><span class="marconi-status" data-state="fail">Failed</span><span class="marconi-status" data-state="off">Off</span></div><div class="row"><span class="badge">12</span><span class="badge" data-variant="secondary">Tag</span><span class="badge" data-variant="outline">v1.0</span><span class="badge" data-variant="warning">Due soon</span><span class="badge" data-variant="destructive">Failed</span><span class="badge"><svg aria-hidden="true" class="lucide lucide-check" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 6 9 17l-5-5" /> </svg>Icon</span></div>
+</section>
+<section><h2>Fields</h2>
+<div class="stats"><div class="field"><label for="t1">Text</label><input id="t1" type="text" value="Tomatoes"></div><div class="field" data-invalid="true"><label for="t2">Error</label><input id="t2" type="text" value="Yesterday" aria-invalid="true" aria-describedby="t2e"><p id="t2e" role="alert">That date has passed. Pick a later one.</p></div><div class="field"><label for="t3">Disabled</label><input id="t3" type="text" value="Locked" disabled></div><div class="field"><label for="t4">Select</label><select id="t4"><option>Bed 1</option><option>Bed 2</option></select></div></div>
+</section>
+<section><h2>Checkbox, radio, switch, slider, progress</h2>
+<div class="row"><div class="field" data-orientation="horizontal"><input id="c1" type="checkbox" checked><label for="c1">On</label></div><div class="field" data-orientation="horizontal"><input id="c2" type="checkbox"><label for="c2">Off</label></div><div class="field" data-orientation="horizontal"><input id="r1" type="radio" name="r" checked><label for="r1">On</label></div><div class="field" data-orientation="horizontal"><input id="r2" type="radio" name="r"><label for="r2">Off</label></div><div class="field" data-orientation="horizontal"><input id="s1" type="checkbox" role="switch" checked><label for="s1">On</label></div><div class="field" data-orientation="horizontal"><input id="s2" type="checkbox" role="switch"><label for="s2">Off</label></div><div class="field" data-orientation="horizontal"><input id="c3" type="checkbox" disabled><label for="c3">Disabled</label></div></div><div class="field" style="margin-top:16px"><label for="g">Slider</label><input id="g" type="range" value="40" style="--slider-value:40%"></div><div class="progress" role="progressbar" aria-label="Progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="margin-top:26px"><span style="width:60%"></span></div>
+</section>
+<section><h2>Alerts</h2>
+<div class="alert"><svg aria-hidden="true" class="lucide lucide-info" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg><h3>Frost tonight</h3><section><p>Cover the peppers before dark.</p></section></div><div class="alert" data-variant="destructive" style="margin-top:16px"><svg aria-hidden="true" class="lucide lucide-triangle-alert" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg><h3>Sensor offline</h3><section><p>Bed 2 has not reported since noon. <a href="#">Check the battery.</a></p></section></div>
+</section>
+<section><h2>Tabs</h2>
+<div class="tabs"><nav role="tablist" aria-orientation="horizontal" data-variant="line"><button type="button" role="tab" aria-selected="true" aria-controls="tp" id="tb">Current</button><button type="button" role="tab" aria-selected="false" tabindex="0">Other</button></nav><div role="tabpanel" id="tp" aria-labelledby="tb">The current tab has a line under it.</div></div>
+</section>
+<section><h2>Table</h2>
+<div class="table-container"><table class="table"><thead><tr><th>Crop</th><th>Due</th><th class="num">Plants</th><th>Status</th></tr></thead><tbody><tr><td><strong>Garlic</strong></td><td>Dec 20</td><td class="num">1,140</td><td><span class="marconi-status" data-state="fail">Overdue</span></td></tr><tr><td><strong>Onions</strong></td><td>Dec 29</td><td class="num">60</td><td><span class="marconi-status" data-state="soon">Due soon</span></td></tr><tr><td><strong>Lettuce</strong></td><td>Dec 26</td><td class="num">18</td><td><span class="marconi-status">Done</span></td></tr></tbody></table></div>
+</section>
+<section><h2>Card and stat</h2>
+<div class="stats"><div class="card" data-size="sm"><section class="marconi-stat"><span>Rain in 7 days</span><b>0.4 in</b><small>Watering is on</small></section></div><div class="card"><header><h2>Card title</h2><p>Card description</p></header><section>Card content</section></div></div>
+</section>
+<section><h2>Score</h2>
+<div class="row"><span class="marconi-score" role="img" aria-label="3 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><b>3</b></span><span class="marconi-score" role="img" aria-label="8 of 8"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><b>8</b></span></div>
+</section>
+<section><h2>Sidebar and app name</h2>
+<div class="side"><aside class="sidebar" data-side="left" style="--sidebar-width:256px"><nav aria-label="Sample"><header><div class="marconi-app"><strong>Garden</strong><span data-tape="Garden"></span></div></header><section><div role="group"><ul><li><a href="#" aria-current="page"><svg aria-hidden="true" class="lucide lucide-house" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg><span>Current page</span></a></li><li><a href="#"><svg aria-hidden="true" class="lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><span>Other page</span></a></li></ul></div></section><footer><button class="btn" data-variant="ghost"><svg aria-hidden="true" class="lucide lucide-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg>Ghost button</button></footer></nav></aside></div>
+</section>
+<section><h2>Icons, at 12, 16, 24 and 32px</h2>
+<div class="row"><svg aria-hidden="true" class="marconi-size-xs lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><svg aria-hidden="true" class="marconi-size-xs lucide lucide-droplets" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" /> <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /> </svg><svg aria-hidden="true" class="marconi-size-sm lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><svg aria-hidden="true" class="marconi-size-sm lucide lucide-droplets" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" /> <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /> </svg><svg aria-hidden="true" class="marconi-size-md lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><svg aria-hidden="true" class="marconi-size-md lucide lucide-droplets" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" /> <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /> </svg><svg aria-hidden="true" class="marconi-size-lg lucide lucide-calendar" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg><svg aria-hidden="true" class="marconi-size-lg lucide lucide-droplets" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05" /> <path d="M12.56 6.6A11 11 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /> </svg></div>
+</section>
+<section><h2>Type</h2>
+<div class="type"><p style="font:var(--type-stat)">Stat 1,284</p><p style="font:var(--type-page-title)">Page title</p><p style="font:var(--type-app-name)">APP NAME</p><p style="font:var(--type-section)">Section title</p><p style="font:var(--type-body)">Body text for tables, forms and menus</p><p style="font:var(--type-label)">Label</p><p style="font:var(--type-small)">Small text for dates and captions</p><p style="font:var(--type-code)">docker compose up -d</p></div>
+</section>
+<section><h2>Chart colors</h2>
+<div class="row"><span class="row" style="gap:6px"><i style="width:42px;height:26px;background:var(--chart-1)"></i>1</span><span class="row" style="gap:6px"><i style="width:42px;height:26px;background:var(--chart-2)"></i>2</span><span class="row" style="gap:6px"><i style="width:42px;height:26px;background:var(--chart-3)"></i>3</span><span class="row" style="gap:6px"><i style="width:42px;height:26px;background:var(--chart-4)"></i>4</span><span class="row" style="gap:6px"><i style="width:42px;height:26px;background:var(--chart-5)"></i>5</span></div>
+</section>
+<section><h2>Every color</h2>
+<ul class="swatches">
+<!-- tokens:start -->
+<li><i style="background:var(--background)"></i>background</li>
+<li><i style="background:var(--foreground)"></i>foreground</li>
+<li><i style="background:var(--card)"></i>card</li>
+<li><i style="background:var(--card-foreground)"></i>card-foreground</li>
+<li><i style="background:var(--popover)"></i>popover</li>
+<li><i style="background:var(--popover-foreground)"></i>popover-foreground</li>
+<li><i style="background:var(--primary)"></i>primary</li>
+<li><i style="background:var(--primary-foreground)"></i>primary-foreground</li>
+<li><i style="background:var(--secondary)"></i>secondary</li>
+<li><i style="background:var(--secondary-foreground)"></i>secondary-foreground</li>
+<li><i style="background:var(--muted)"></i>muted</li>
+<li><i style="background:var(--muted-foreground)"></i>muted-foreground</li>
+<li><i style="background:var(--accent)"></i>accent</li>
+<li><i style="background:var(--accent-foreground)"></i>accent-foreground</li>
+<li><i style="background:var(--destructive)"></i>destructive</li>
+<li><i style="background:var(--destructive-foreground)"></i>destructive-foreground</li>
+<li><i style="background:var(--warning)"></i>warning</li>
+<li><i style="background:var(--warning-foreground)"></i>warning-foreground</li>
+<li><i style="background:var(--border)"></i>border</li>
+<li><i style="background:var(--input)"></i>input</li>
+<li><i style="background:var(--ring)"></i>ring</li>
+<li><i style="background:var(--chart-1)"></i>chart-1</li>
+<li><i style="background:var(--chart-2)"></i>chart-2</li>
+<li><i style="background:var(--chart-3)"></i>chart-3</li>
+<li><i style="background:var(--chart-4)"></i>chart-4</li>
+<li><i style="background:var(--chart-5)"></i>chart-5</li>
+<li><i style="background:var(--sidebar)"></i>sidebar</li>
+<li><i style="background:var(--sidebar-foreground)"></i>sidebar-foreground</li>
+<li><i style="background:var(--sidebar-primary)"></i>sidebar-primary</li>
+<li><i style="background:var(--sidebar-primary-foreground)"></i>sidebar-primary-foreground</li>
+<li><i style="background:var(--sidebar-accent)"></i>sidebar-accent</li>
+<li><i style="background:var(--sidebar-accent-foreground)"></i>sidebar-accent-foreground</li>
+<li><i style="background:var(--sidebar-border)"></i>sidebar-border</li>
+<li><i style="background:var(--sidebar-ring)"></i>sidebar-ring</li>
+<!-- tokens:end -->
+</ul>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-tape]').forEach(e => { e.outerHTML = Marconi.tape(e.dataset.tape) });
+document.querySelectorAll('[data-show]').forEach(b => b.onclick = () => {
+  if (b.dataset.show !== 'both') return document.documentElement.classList.toggle('dark', b.dataset.show === 'dark');
+  document.body.className = 'both';
+  document.getElementById('both').innerHTML = ['light', 'dark'].map(t => `<iframe title="${t}" src="${location.pathname}#${t}"></iframe>`).join('');
+});
+if (window !== top) document.querySelectorAll('[data-show]').forEach(b => b.remove());
+</script>
+</body></html>

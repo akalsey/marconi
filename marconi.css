@@ -1,5 +1,6 @@
-/* Marconi: a theme for Basecoat (and other shadcn-style kits). Load it after Basecoat.
-   Made from tokens.json. Change values there first. */
+/*! Marconi 1.0.0 | MIT | github.com/akalsey/marconi
+    Built by build.mjs from tokens.json and src/marconi.css. Edit those, not this. */
+
 @font-face { font-family: 'Sofia Sans'; src: url('./fonts/SofiaSans.woff2') format('woff2'); font-weight: 1 1000; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Sofia Sans'; src: url('./fonts/SofiaSans-Italic.woff2') format('woff2'); font-weight: 1 1000; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Sofia Sans Extra Condensed'; src: url('./fonts/SofiaSansExtraCondensed.woff2') format('woff2'); font-weight: 1 1000; font-style: normal; font-display: swap; }
@@ -26,6 +27,16 @@
   --font-sans: "Sofia Sans", "Helvetica Neue", Arial, sans-serif;
   --font-heading: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
   --font-mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
+  --type-stat: 750 2.625rem/1 var(--font-heading);
+  --type-page-title: 750 1.625rem/1.1 var(--font-heading);
+  --type-app-name: 800 1.625rem/1 var(--font-heading);
+  --type-section: 650 1rem/1.4 var(--font-sans);
+  --type-body: 400 0.9375rem/1.45 var(--font-sans);
+  --type-label: 550 0.9375rem/1.25 var(--font-sans);
+  --type-small: 450 0.8125rem/1.4 var(--font-sans);
+  --type-code: 450 0.8125rem/1.6 var(--font-mono);
+  --text-sm: 0.9375rem;
+  --text-xs: 0.8125rem;
   --background: #ffffff;
   --foreground: #233718;
   --card: #ffffff;
@@ -60,9 +71,9 @@
   --sidebar-accent-foreground: #e2faee;
   --sidebar-border: #3b5130;
   --sidebar-ring: #acebe0;
-  --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(85 102 76)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-  --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(85 102 76)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-  --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(85 102 76)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
+  --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2355664c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2355664c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2355664c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
 }
 
 .dark {
@@ -101,16 +112,19 @@
   --sidebar-accent-foreground: #f1f1ee;
   --sidebar-border: #2b2b2b;
   --sidebar-ring: #1da8e7;
-  --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(179 179 174)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-  --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(179 179 174)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-  --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(179 179 174)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
+  --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23b3b3ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23b3b3ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23b3b3ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
 }
+
+/* The hand-written half of Marconi. Values live in tokens.json; use its variables here.
+   After an edit, run npm run build. */
 
 /* Basecoat adjustments. Unlayered, so they win over any Basecoat style. */
 *, ::before, ::after { --tw-shadow-color: transparent; }
-:root { --text-sm: 0.9375rem; --text-xs: 0.8125rem; --scrollbar-radius: 0; }
-body { font-family: var(--font-sans); font-size: var(--text-sm); line-height: 1.45; }
-:is(a, button, input, select, textarea, summary, [role='tab'], [tabindex]):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+:root { --scrollbar-radius: 0; }
+body { font: var(--type-body); }
+:is(a, button, input, select, textarea, summary, [role='tab'], [tabindex]):focus-visible { outline: var(--rule-mid) solid var(--ring); outline-offset: 2px; }
 .sidebar :focus-visible { outline-color: var(--sidebar-ring); }
 svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--icon-stroke); }
 :is(.badge, .btn[data-size='xs'], .btn[data-size='icon-xs']) svg.lucide, svg.lucide.marconi-size-xs { stroke-width: var(--icon-stroke-xs); }
@@ -129,44 +143,44 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 .badge[data-variant='warning'] { background: var(--warning); color: var(--warning-foreground); }
 :is(.field > input, .input)[role='switch'] { border-radius: 0; }
 :is(.field > input, .input)[type='checkbox'] { border-radius: 0; }
-:is(.field > input, .input)[type='range'] { --slider-track-height: 2px; --muted: var(--input); }
-:is(.field > input, .input)[type='range']::-webkit-slider-runnable-track { height: 2px; }
-:is(.field > input, .input)[type='range']::-moz-range-track { height: 2px; }
+:is(.field > input, .input)[type='range'] { --slider-track-height: var(--rule-mid); --muted: var(--input); }
+:is(.field > input, .input)[type='range']::-webkit-slider-runnable-track { height: var(--rule-mid); }
+:is(.field > input, .input)[type='range']::-moz-range-track { height: var(--rule-mid); }
 :is(.field > input, .input)[type='range']::-webkit-slider-thumb { background: var(--primary); }
 :is(.field > input, .input)[type='range']::-moz-range-thumb { background: var(--primary); }
-.progress { background: var(--border); height: 5px; border-radius: 0; }
+.progress { background: var(--border); height: var(--rule-heavy); border-radius: 0; }
 .progress > span { border-radius: 0; }
 .card > header > :is(h2, h3), .dialog > * > header > h2, .alert-dialog > * > header > h2, .empty :is(h2, h3) { font-size: 1rem; font-weight: 650; letter-spacing: 0; }
 .table { font-variant-numeric: tabular-nums; }
 .table thead th { background: var(--secondary); font-weight: 650; }
-.table thead tr { border-bottom: 2px solid var(--foreground); }
+.table thead tr { border-bottom: var(--rule-mid) solid var(--foreground); }
 .table .num { text-align: end; }
-.sidebar > nav li > a[aria-current='page']::after { content: ''; flex: none; width: 8px; height: 8px; margin-inline-start: auto; border-radius: 999px; background: var(--sidebar-primary); }
+.sidebar > nav li > a[aria-current='page']::after { content: ''; flex: none; width: 8px; height: 8px; margin-inline-start: auto; border-radius: var(--radius-dot); background: var(--sidebar-primary); }
 .sidebar .btn[data-variant='ghost'] { justify-content: flex-start; color: var(--sidebar-foreground); }
 .sidebar .btn[data-variant='ghost']:hover { background: var(--sidebar-accent); }
 .sidebar > nav h3 { color: var(--sidebar-foreground); opacity: .8; }
 @media (pointer: coarse) { .btn:not([data-size]), .sidebar > nav li > a { min-height: 44px; } }
 
 /* Additions: things Basecoat does not have. */
-.marconi-app { display: grid; gap: 10px; padding: 8px; }
-.marconi-app strong { font: 800 26px/1 var(--font-heading); letter-spacing: .03em; text-transform: uppercase; }
+.marconi-app { display: grid; gap: var(--space-3); padding: 8px; }
+.marconi-app strong { font: var(--type-app-name); letter-spacing: .03em; text-transform: uppercase; }
 .marconi-tape { display: block; height: 7px; background: currentColor; -webkit-mask: var(--tape) 0 0 / auto 100% repeat-x; mask: var(--tape) 0 0 / auto 100% repeat-x; }
-.marconi-page { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; border-top: 5px solid var(--foreground); padding-block: 16px; }
-.marconi-page h1 { margin: 0; font: 750 26px/1.1 var(--font-heading); }
+.marconi-page { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); border-top: var(--rule-heavy) solid var(--foreground); padding-block: var(--space-4); }
+.marconi-page h1 { margin: 0; font: var(--type-page-title); }
 .marconi-page p { margin: 0; color: var(--muted-foreground); }
-.marconi-page > :last-child:not(:first-child) { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 6px; }
-.marconi-stat { display: grid; gap: 4px; }
-.marconi-stat b { font: 750 42px/1 var(--font-heading); font-variant-numeric: tabular-nums; }
+.marconi-page > :last-child:not(:first-child) { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.marconi-stat { display: grid; gap: var(--space-1); }
+.marconi-stat b { font: var(--type-stat); font-variant-numeric: tabular-nums; }
 .marconi-stat small { font-size: var(--text-xs); color: var(--muted-foreground); }
-.marconi-status { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
-.marconi-status::before { content: ''; box-sizing: border-box; flex: none; align-self: center; width: 10px; height: 10px; border-radius: 999px; background: var(--foreground); }
-.marconi-status[data-state='open']::before { background: none; border: 2px solid var(--foreground); }
+.marconi-status { display: inline-flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+.marconi-status::before { content: ''; box-sizing: border-box; flex: none; align-self: center; width: 10px; height: 10px; border-radius: var(--radius-dot); background: var(--foreground); }
+.marconi-status[data-state='open']::before { background: none; border: var(--rule-mid) solid var(--foreground); }
 .marconi-status[data-state='off'] { color: var(--muted-foreground); }
-.marconi-status[data-state='off']::before { height: 2px; border-radius: 0; background: var(--muted-foreground); }
-.marconi-status[data-state='soon']::before { background: var(--warning); border: 2px solid var(--foreground); }
+.marconi-status[data-state='off']::before { height: var(--rule-mid); border-radius: 0; background: var(--muted-foreground); }
+.marconi-status[data-state='soon']::before { background: var(--warning); border: var(--rule-mid) solid var(--foreground); }
 .marconi-status[data-state='fail'] { font-weight: 650; }
 .marconi-status[data-state='fail']::before { background: var(--destructive); }
-.marconi-score { display: inline-flex; align-items: center; gap: 4px; }
-.marconi-score i { width: 10px; height: 10px; border-radius: 999px; border: 2px solid var(--input); }
+.marconi-score { display: inline-flex; align-items: center; gap: var(--space-1); }
+.marconi-score i { width: 10px; height: 10px; border-radius: var(--radius-dot); border: var(--rule-mid) solid var(--input); }
 .marconi-score i.on { background: var(--foreground); border-color: var(--foreground); }
-.marconi-score b { margin-inline-start: 6px; font-variant-numeric: tabular-nums; }
+.marconi-score b { margin-inline-start: var(--space-2); font-variant-numeric: tabular-nums; }

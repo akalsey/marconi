@@ -1,0 +1,12 @@
+{
+  "name": "marconi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A theme for Basecoat and other shadcn-style kits",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check"
+  }
+}
