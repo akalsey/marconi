@@ -1,4 +1,4 @@
-/*! Marconi 0.9.0 | MIT | github.com/akalsey/marconi
+/*! Marconi 0.10.0 | MIT | github.com/akalsey/marconi
     Built by build.mjs from tokens.json and src/marconi.css. Edit those, not this. */
 
 @font-face { font-family: 'Sofia Sans'; src: url('./fonts/SofiaSans.woff2') format('woff2'); font-weight: 1 1000; font-style: normal; font-display: swap; }
@@ -29,8 +29,12 @@
   --font-heading: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
   --font-mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
   --font-script: "Sacramento", cursive;
+  --type-lead: 800 4.25rem/0.95 var(--font-heading);
+  --type-figure: 800 6rem/0.85 var(--font-heading);
   --type-stat: 750 2.625rem/1 var(--font-heading);
   --type-page-title: 750 2.625rem/1 var(--font-heading);
+  --type-group: 750 1.625rem/1.1 var(--font-heading);
+  --type-row: 650 1.375rem/1.15 var(--font-heading);
   --type-app-name: 400 2.5rem/1 var(--font-script);
   --type-app-name-lg: 400 4.5rem/1 var(--font-script);
   --type-empty-title: 400 2.375rem/1.1 var(--font-script);
@@ -42,31 +46,31 @@
   --text-sm: 0.9375rem;
   --text-xs: 0.8125rem;
   --background: #ffffff;
-  --foreground: #233718;
-  --card: #f2fbf6;
-  --card-foreground: #233718;
+  --foreground: #242424;
+  --card: #f0f6f9;
+  --card-foreground: #242424;
   --popover: #ffffff;
-  --popover-foreground: #233718;
+  --popover-foreground: #242424;
   --primary: #077199;
   --primary-foreground: #ffffff;
-  --secondary: #e2faee;
-  --secondary-foreground: #233718;
-  --muted: #e6f6ec;
-  --muted-foreground: #55664c;
-  --accent: #e2faee;
-  --accent-foreground: #233718;
-  --destructive: #d13c23;
+  --secondary: #dcebf1;
+  --secondary-foreground: #242424;
+  --muted: #e9f2f6;
+  --muted-foreground: #595955;
+  --accent: #dcebf1;
+  --accent-foreground: #242424;
+  --destructive: #c2341c;
   --destructive-foreground: #ffffff;
   --warning: #cc9449;
-  --warning-foreground: #233718;
-  --border: #c3d6ca;
-  --input: #718069;
+  --warning-foreground: #242424;
+  --border: #d9d9d3;
+  --input: #767671;
   --ring: #077199;
   --chart-1: #077199;
   --chart-2: #c07719;
   --chart-3: #19998c;
   --chart-4: #771999;
-  --chart-5: #6da544;
+  --chart-5: #5a9139;
   --sidebar: #242424;
   --sidebar-foreground: #f1f1ee;
   --sidebar-primary: #1da8e7;
@@ -75,9 +79,11 @@
   --sidebar-accent-foreground: #f1f1ee;
   --sidebar-border: #3d3d3d;
   --sidebar-ring: #1da8e7;
-  --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2355664c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-  --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2355664c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
-  --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%2355664c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
+  --lead: #077199;
+  --lead-foreground: #ffffff;
+  --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23595955" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23595955" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23595955" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
 }
 
 .dark {
@@ -116,17 +122,28 @@
   --sidebar-accent-foreground: #f1f1ee;
   --sidebar-border: #2b2b2b;
   --sidebar-ring: #1da8e7;
+  --lead: #077199;
+  --lead-foreground: #ffffff;
   --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23b3b3ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
   --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23b3b3ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
   --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23b3b3ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
 }
+
+[data-app='amber'] { --primary: #96560a; --primary-foreground: #ffffff; --ring: #96560a; --card: #f9f5f0; --muted: #f6f0e9; --secondary: #f0e7dd; --accent: #f0e7dd; --lead: #96560a; --lead-foreground: #ffffff; --sidebar-primary: #e3a24c; --sidebar-ring: #e3a24c; }
+.dark[data-app='amber'] { --primary: #e3a24c; --primary-foreground: #121212; --ring: #e3a24c; --lead: #96560a; --lead-foreground: #ffffff; --sidebar-primary: #e3a24c; --sidebar-ring: #e3a24c; }
+[data-app='teal'] { --primary: #0b6e65; --primary-foreground: #ffffff; --ring: #0b6e65; --card: #f0f6f6; --muted: #e9f2f1; --secondary: #ddebe9; --accent: #ddebe9; --lead: #0b6e65; --lead-foreground: #ffffff; --sidebar-primary: #3cc0ae; --sidebar-ring: #3cc0ae; }
+.dark[data-app='teal'] { --primary: #3cc0ae; --primary-foreground: #121212; --ring: #3cc0ae; --lead: #0b6e65; --lead-foreground: #ffffff; --sidebar-primary: #3cc0ae; --sidebar-ring: #3cc0ae; }
+[data-app='plum'] { --primary: #771999; --primary-foreground: #ffffff; --ring: #771999; --card: #f7f1f9; --muted: #f3eaf6; --secondary: #ecdff1; --accent: #ecdff1; --lead: #771999; --lead-foreground: #ffffff; --sidebar-primary: #cb93e6; --sidebar-ring: #cb93e6; }
+.dark[data-app='plum'] { --primary: #cb93e6; --primary-foreground: #121212; --ring: #cb93e6; --lead: #771999; --lead-foreground: #ffffff; --sidebar-primary: #cb93e6; --sidebar-ring: #cb93e6; }
+[data-app='green'] { --primary: #3d6b1e; --primary-foreground: #ffffff; --ring: #3d6b1e; --card: #f3f6f2; --muted: #eef2eb; --secondary: #e4eae0; --accent: #e4eae0; --lead: #3d6b1e; --lead-foreground: #ffffff; --sidebar-primary: #8dc56b; --sidebar-ring: #8dc56b; }
+.dark[data-app='green'] { --primary: #8dc56b; --primary-foreground: #121212; --ring: #8dc56b; --lead: #3d6b1e; --lead-foreground: #ffffff; --sidebar-primary: #8dc56b; --sidebar-ring: #8dc56b; }
 
 /* The hand-written half of Marconi. Values live in tokens.json; use its variables here.
    After an edit, run npm run build. */
 
 /* Basecoat adjustments. Unlayered, so they win over any Basecoat style. */
 *, ::before, ::after { --tw-shadow-color: transparent; }
-:root { --scrollbar-radius: 0; }
+:root { --scrollbar-radius: 0; --marconi-width: 1200px; }
 body { font: var(--type-body); }
 :is(a, button, input, select, textarea, summary, [role='tab'], [tabindex]):focus-visible { outline: var(--rule-mid) solid var(--ring); outline-offset: 2px; --tw-ring-shadow: 0 0 #0000; }
 :is(.sidebar, .marconi-bar) :focus-visible { outline-color: var(--sidebar-ring); }
@@ -183,7 +200,7 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 /* Top bar, for apps without a sidebar: name, links, account. No script needed.
    No dotted line here: stretched this wide it looks like a string of lights. */
 .marconi-bar { background: var(--sidebar); color: var(--sidebar-foreground); padding-block: var(--space-4); }
-.marconi-bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); max-width: var(--marconi-width, 1200px); margin-inline: auto; padding-inline: var(--space-4); }
+.marconi-bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); max-width: var(--marconi-width); margin-inline: auto; padding-inline: var(--space-4); }
 .marconi-bar .marconi-app { padding: 0; color: inherit; text-decoration: none; }
 .marconi-bar .marconi-tape { display: none; }
 .marconi-bar nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
@@ -199,7 +216,8 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 .marconi-page { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-block: var(--space-4); }
 .marconi-page h1 { margin: 0; font: var(--type-page-title); }
 .marconi-page p { margin: 0; color: var(--muted-foreground); }
-.marconi-page > :last-child:not(:first-child, p) { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.marconi-page > :last-child:not(:first-child, p) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+@media (min-width: 768px) { .marconi-page > :last-child:not(:first-child, p) { margin-inline-start: auto; } }
 .marconi-stat { display: grid; gap: var(--space-1); }
 .marconi-stat b { font: var(--type-stat); font-variant-numeric: tabular-nums; }
 .marconi-stat small { font-size: var(--text-xs); color: var(--muted-foreground); }
@@ -215,3 +233,107 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 .marconi-score i { width: 10px; height: 10px; border-radius: var(--radius-dot); border: var(--rule-mid) solid var(--input); }
 .marconi-score i.on { background: var(--foreground); border-color: var(--foreground); }
 .marconi-score b { margin-inline-start: var(--space-2); font-variant-numeric: tabular-nums; }
+
+/* Screens. Three proportions do all the layout: 4 to 2 to 1. Nothing here needs a script. */
+.marconi-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); max-width: var(--marconi-width); margin-inline: auto; padding: var(--space-5) var(--space-4) 68px; }
+.marconi-main > .marconi-page { padding-block: 0; }
+.marconi-split { display: grid; gap: var(--space-6); }
+
+/* Links in content, and a plain details that isn't a row */
+.marconi-main :is(p, dd, td, .marconi-rows > li) > a, .marconi-main details:not(.marconi-rows *) > summary { color: var(--primary); text-decoration: underline; text-underline-offset: .18em; }
+.marconi-main details:not(.marconi-rows *) > summary { width: fit-content; cursor: pointer; }
+
+/* Lead: the first thing on a screen that has something to say. Solid app color when it needs you, pale when it doesn't. */
+.marconi-lead { background: var(--lead); color: var(--lead-foreground); }
+.marconi-lead > div { display: grid; gap: var(--space-5) var(--space-6); max-width: var(--marconi-width); margin-inline: auto; padding: var(--space-6) var(--space-4) var(--space-5); }
+.marconi-lead h1 { margin: 0; font: var(--type-lead); font-size: clamp(2.75rem, 8vw, 4.25rem); text-wrap: balance; }
+.marconi-lead p { margin: var(--space-3) 0 0; max-width: 60ch; font-size: 1.125rem; }
+.marconi-lead .marconi-actions { align-self: end; }
+.marconi-lead .btn { background: var(--lead-foreground); color: var(--lead); border-color: var(--lead-foreground); }
+.marconi-lead .btn[data-variant='outline'] { background: none; color: inherit; }
+.marconi-lead .btn:hover { background: var(--sidebar); color: var(--sidebar-foreground); border-color: var(--sidebar); }
+.marconi-lead :focus-visible { outline-color: currentColor; }
+.marconi-lead[data-state='clear'] { background: var(--secondary); color: var(--secondary-foreground); }
+.marconi-lead[data-state='clear'] h1 { font: var(--type-app-name-lg); font-size: clamp(3rem, 9vw, 4.5rem); }
+.marconi-lead[data-state='clear'] .btn { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.marconi-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+/* Dial: days side by side, a bar for how much happened. Solid is done, outlined is to come. */
+.marconi-dial { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 3px; height: 84px; margin: 0; padding: 0 0 24px; list-style: none; }
+.marconi-dial > li { position: relative; height: calc(3px + min(var(--n, 0), 4) * 14px); background: color-mix(in srgb, currentColor 55%, transparent); }
+.marconi-dial > li[data-when='today'] { background: currentColor; }
+.marconi-dial > li[data-when='next'] { background: none; box-shadow: inset 0 0 0 1px currentColor; }
+.marconi-dial > li[style$='--n:0'] { height: 1px; box-shadow: none; background: currentColor; }
+.marconi-dial > li > span { position: absolute; top: 100%; inset-inline-start: 0; padding-top: 4px; font: var(--type-small); white-space: nowrap; }
+.marconi-dial > li[data-when='today'] > span { font-weight: 750; }
+
+/* Readout: figures in order of importance, each about half the size of the one before. */
+.marconi-readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--space-5) var(--space-4); margin: 0; }
+.marconi-readout > div { display: grid; gap: var(--space-2); }
+.marconi-readout dt { order: 1; font: var(--type-label); }
+.marconi-readout dt small { display: block; margin-top: 2px; font: var(--type-small); color: var(--muted-foreground); }
+.marconi-readout dd { margin: 0; font: var(--type-stat); font-variant-numeric: tabular-nums; }
+.marconi-readout > :first-child { grid-column: 1 / -1; }
+.marconi-readout > :first-child dd { font: var(--type-figure); color: var(--primary); }
+
+/* Sheet: labels down the side, a seventh of the width, and everything else hung from one edge. The skeleton of most screens. */
+.marconi-sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+.marconi-sheet > section { display: grid; gap: var(--space-3) var(--space-5); }
+.marconi-sheet > section > header > :is(h2, h3) { margin: 0; font: var(--type-group); }
+.marconi-sheet > section > header p { margin: var(--space-1) 0 0; font: var(--type-small); color: var(--muted-foreground); }
+.marconi-sheet > section > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
+
+/* Rows: things you act on. Add data-size="sm" for a log. */
+.marconi-rows { margin: 0; padding: 0; list-style: none; }
+.marconi-rows > li + li { border-top: 1px solid var(--border); }
+.marconi-rows > li:not(:has(> details)), .marconi-rows > li > details > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-block: 14px; }
+.marconi-rows > li:first-child:not(:has(> details)), .marconi-rows > li:first-child > details > summary { padding-top: 2px; }
+.marconi-rows > li > details > summary { cursor: pointer; list-style: none; }
+.marconi-rows > li > details > summary::-webkit-details-marker { display: none; }
+.marconi-rows > li > details > summary::after { content: ''; width: 16px; height: 16px; background: var(--chevron-down-icon) center / contain no-repeat; }
+.marconi-rows > li > details[open] > summary::after { rotate: 180deg; }
+.marconi-rows > li > details > summary:hover strong { color: var(--primary); }
+.marconi-rows > li > details > :not(summary) { margin-bottom: var(--space-5); }
+.marconi-rows .what { flex: 1 1 170px; display: grid; gap: 2px; }
+.marconi-rows .what strong { font: var(--type-row); overflow-wrap: anywhere; }
+.marconi-rows .what a { color: inherit; text-decoration: none; }
+.marconi-rows .what a:hover { color: var(--primary); text-decoration: underline; }
+.marconi-rows .what small { font: var(--type-small); color: var(--muted-foreground); }
+.marconi-rows time { font: var(--type-small); font-variant-numeric: tabular-nums; color: var(--muted-foreground); white-space: nowrap; }
+.marconi-rows[data-size='sm'] > li { padding-block: 9px; align-items: baseline; }
+.marconi-rows[data-size='sm'] .what strong { font: var(--type-label); }
+.marconi-rows[data-size='sm'] time { flex: 0 0 48px; }
+
+/* Facts: names and values about one thing. */
+.marconi-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4) var(--space-5); margin: 0; }
+.marconi-facts dt { font: var(--type-small); color: var(--muted-foreground); }
+.marconi-facts dd { margin: 2px 0 0; font: var(--type-label); overflow-wrap: anywhere; }
+
+/* Filter: plain links with counts. */
+.marconi-filter { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.marconi-filter a { display: inline-flex; align-items: baseline; gap: var(--space-2); padding: 7px 10px; background: var(--secondary); color: var(--secondary-foreground); font: var(--type-label); text-decoration: none; }
+.marconi-filter a small { font: var(--type-small); font-variant-numeric: tabular-nums; }
+.marconi-filter a:hover { background: var(--muted); }
+.marconi-filter a[aria-current] { background: var(--foreground); color: var(--background); }
+
+/* Shelf: a collection you browse. */
+.marconi-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.marconi-shelf > li { display: grid; gap: var(--space-3); align-content: space-between; min-height: 150px; padding: var(--space-4); background: var(--card); color: var(--card-foreground); }
+.marconi-shelf strong { font: var(--type-group); }
+.marconi-shelf a { color: inherit; text-decoration: none; }
+.marconi-shelf a:hover { color: var(--primary); text-decoration: underline; }
+.marconi-shelf small { display: block; margin-top: var(--space-1); font: var(--type-small); color: var(--muted-foreground); }
+
+/* Dock: save and its state, always in reach on a long form. */
+.marconi-dock { position: sticky; bottom: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); padding: var(--space-3) var(--space-4); background: var(--secondary); color: var(--secondary-foreground); }
+
+@media (min-width: 768px) {
+  .marconi-split { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .marconi-lead > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .marconi-lead > div > .marconi-dial { grid-column: 1 / -1; }
+  .marconi-readout { grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 1fr); }
+  .marconi-readout > :first-child { grid-column: auto; }
+  .marconi-readout > :nth-child(2) dd { font-size: 3.5rem; }
+  .marconi-sheet > section { grid-template-columns: minmax(130px, 1fr) minmax(0, 6fr); }
+  .marconi-split .marconi-sheet > section { grid-template-columns: minmax(130px, 1fr) minmax(0, 5fr); }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Detail: everything about one thing. Sample data. No script. -->
+<html lang="en" data-app="blue"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Agents, Gateway</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+<link rel="stylesheet" href="../marconi.css"></head><body>
+<header class="marconi-bar">
+  <div>
+    <a class="marconi-app" href="#"><strong>Gateway</strong></a>
+    <nav aria-label="Main">
+      <a href="#" aria-current="page">Agents</a>
+      <a href="#">Connections</a>
+      <a href="#">Tools</a>
+      <a href="#">Audit log</a>
+    </nav>
+    <form>you@example.com <button class="btn" data-variant="link" data-size="xs">Sign out</button></form>
+  </div>
+</header>
+<main>
+<div class="marconi-main">
+<div class="marconi-page"><h1>Desktop client</h1><p><span class="marconi-status">Active</span></p><div><button class="btn" data-variant="outline">Rename</button><button class="btn">New token</button></div></div>
+<div class="marconi-sheet">
+<section><header><h2>About</h2></header><div><dl class="marconi-facts"><div><dt>Last used</dt><dd>4 minutes ago</dd></div><div><dt>First approved</dt><dd>December 20</dd></div><div><dt>Services</dt><dd>2 of 9</dd></div><div><dt>Calls this week</dt><dd>1,284</dd></div></dl></div></section>
+<section><header><h2>Can use</h2><p>Changes take effect at once</p></header><div><ul class="marconi-rows"><li><input class="input" type="checkbox" role="switch" aria-label="Calendar" checked><span class="what"><strong>Calendar</strong><small>Read only, 4 tools</small></span><a href="#">Choose tools</a></li>
+<li><input class="input" type="checkbox" role="switch" aria-label="Mail" checked><span class="what"><strong>Mail</strong><small>Read and draft, 11 tools</small></span><a href="#">Choose tools</a></li>
+<li><input class="input" type="checkbox" role="switch" aria-label="Files"><span class="what"><strong>Files</strong><small>Off</small></span></li></ul></div></section>
+<section><header><h2>Tokens</h2></header><div><ul class="marconi-rows"><li><span class="what"><strong>Laptop</strong><small>Made December 20</small></span><span class="marconi-status">Used today</span><button class="btn" data-variant="ghost" data-size="sm">Revoke</button></li>
+<li><span class="what"><strong>Old laptop</strong><small>Made October 3</small></span><span class="marconi-status" data-state="off">Not used in 60 days</span><button class="btn" data-variant="ghost" data-size="sm">Revoke</button></li></ul></div></section>
+<section><header><h2>Remove</h2></header><div><p style="margin:0;max-width:60ch">This signs the client out and deletes its tokens. The audit log stays.</p><div><button class="btn" data-variant="outline">Remove this agent…</button></div></div></section>
+</div>
+</div>
+</main>
+</body></html>

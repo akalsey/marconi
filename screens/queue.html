@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Queue: a list you work through, grouped by what to do next. Sample data. No script. -->
+<html lang="en" data-app="plum"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Queue, Crosspost</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+<link rel="stylesheet" href="../marconi.css"></head><body>
+<header class="marconi-bar">
+  <div>
+    <a class="marconi-app" href="#"><strong>Crosspost</strong></a>
+    <nav aria-label="Main">
+      <a href="#" aria-current="page">Queue</a>
+      <a href="#">Write</a>
+      <a href="#">Sent</a>
+      <a href="#">Accounts</a>
+    </nav>
+    <form>you@example.com <button class="btn" data-variant="link" data-size="xs">Sign out</button></form>
+  </div>
+</header>
+<main>
+<div class="marconi-main">
+<div class="marconi-page"><h1>Queue</h1><p>Goes out at 8:40 AM unless you say otherwise</p><div><button class="btn"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>Write a post</button></div></div>
+<nav class="marconi-filter" aria-label="Filter"><a href="#" aria-current="true">All <small>6</small></a><a href="#">Failed <small>1</small></a><a href="#">Scheduled <small>3</small></a><a href="#">Drafts <small>2</small></a></nav>
+<div class="marconi-sheet">
+<section><header><h2>Failed</h2></header><div><ul class="marconi-rows"><li><span class="what"><strong>The pumpkin talks back</strong><small>LinkedIn. The sign-in expired.</small></span><span class="marconi-status" data-state="fail">Not sent</span><button class="btn" data-variant="outline" data-size="sm">Sign in again</button></li></ul></div></section>
+<section><header><h2>Tuesday</h2><p>Dec 29</p></header><div><ul class="marconi-rows"><li><span class="what"><strong>A skills wheel for product designers</strong><small>X, LinkedIn, Bluesky</small></span><time>8:40 AM</time><span class="marconi-status" data-state="open">Scheduled</span></li>
+<li><span class="what"><strong>Notes on friction logs</strong><small>Bluesky</small></span><time>1:15 PM</time><span class="marconi-status" data-state="open">Scheduled</span></li></ul></div></section>
+<section><header><h2>Friday</h2><p>Jan 1</p></header><div><ul class="marconi-rows"><li><span class="what"><strong>What I got wrong this year</strong><small>X, LinkedIn</small></span><time>8:40 AM</time><span class="marconi-status" data-state="open">Scheduled</span></li></ul></div></section>
+<section><header><h2>Drafts</h2><p>No date yet</p></header><div><ul class="marconi-rows"><li><span class="what"><strong>Pricing pages are product</strong><small>412 words, edited yesterday</small></span><button class="btn" data-variant="outline" data-size="sm">Schedule</button></li>
+<li><span class="what"><strong>Untitled</strong><small>18 words, edited Dec 12</small></span><button class="btn" data-variant="outline" data-size="sm">Schedule</button></li></ul></div></section>
+</div>
+</div>
+</main>
+</body></html>

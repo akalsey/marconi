@@ -2,23 +2,52 @@
 
 Basecoat is the component library. Marconi is a theme over it, plus a few small pieces Basecoat doesn't have. For markup and behavior, use the [Basecoat docs](https://basecoatui.com). This file covers only what Marconi adds or changes.
 
+## Start here
+
+Every app is made from the same parts in the same proportions, so they look related. Each has its own color, so they don't look identical.
+
+1. Pick a color: `<html data-app="plum">`. The choices are blue, amber, teal, plum and green. Don't give two apps the same one if you can help it.
+2. Find the screen below that's closest to what you're making, and copy its file from `screens/`.
+3. Change the words and data. Keep the structure.
+
+| Screen | Use it when | File |
+|---|---|---|
+| Today | the app opens, and something may need doing | `screens/today.html` |
+| All clear | the same screen with nothing to do | `screens/clear.html` |
+| Queue | there's a list to work through | `screens/queue.html` |
+| Detail | it's about one thing: its facts, settings and history | `screens/detail.html` |
+| Log | it's what happened, newest first | `screens/log.html` |
+| Edit | it's a form longer than a few fields | `screens/edit.html` |
+| Shelf | it's a collection to browse | `screens/shelf.html` |
+
+`screens/sidebar.html` is Today with a sidebar. The rest use the top bar and need no script.
+
+## How a screen works
+
+- **Say what needs doing.** The first screen opens with a sentence, not a title: "Feed the garlic. It's eight days late." Put the button that does it beside the sentence.
+- **Go quiet when there's nothing.** A solid color lead means something needs you. A pale one, in script, means nothing does. Never show a solid lead with no action in it.
+- **One thing is biggest.** Sizes go 4 to 2 to 1. Never lay out three equal boxes: decide which one matters.
+- **Hang everything from one edge.** Group labels go down the left side, and the content lines up on the right. That edge is in the same place in every app.
+- **Group by what to do next.** Late, This week, Drafts. Not by type, and not alphabetically unless it's a shelf.
+- **Act in place.** Do it from the row. If it needs more room, open the row with `details`. Send people to another page only for a whole thing of its own.
+- **Color is about a sixth of a screen.** The lead, or a button and a few marks. The rest is black, white and pale fills.
+
 ## Rules for apps
 
 - Write Basecoat markup. Check there before making a component.
 - Set colors with the variables below. Never write a hex value in an app.
-- Every screen that lets you do something has one filled button, for the main thing. The rest are outline or ghost. One destructive alert at most.
+- Every screen that lets you do something has one filled button, for the main thing. The rest are outline or ghost.
 - Corners are square. Only dots, radio buttons, and switch and slider handles are round.
 - No shadows or gradients.
 - Go easy on lines. The dotted line under the app's name is the only decorative one, and it never runs the width of the window. Separate things with space, or with a card's flat fill. Hairlines go between table rows and nowhere else: not under headers, not between sections. Don't put a card in a card.
 - Every app has a dark sidebar or a dark top bar. That's where most of the color is, so without one a screen looks unfinished.
-- Tables go straight on the page, not in a card.
+- Use rows for things you act on, and a table only for comparing numbers across columns. Tables go straight on the page, not in a card.
 - Sentence case everywhere.
 - The script face, Sacramento, is for the app's name and empty-state titles. It's too thin for anything else, and for anything under 32px.
-- When all is well, a screen has no color but the main button. Color beyond that means something.
 
 ## Dark mode
 
-Put `class="dark"` on `html`. Every color has a dark value, so apps need no dark rules of their own. Light mode is green-black text on white, with pale green fills and a charcoal sidebar or top bar. Dark mode is neutral charcoal throughout.
+Put `class="dark"` on `html`. Every color has a dark value, so apps need no dark rules of their own. Light mode is near-black text on white, with pale fills mixed from the app's color and a charcoal sidebar or top bar. Dark mode is neutral charcoal throughout.
 
 ## What Marconi adds
 
@@ -53,7 +82,26 @@ It runs the full width of the window. It has no dotted line: that belongs in the
 <div class="marconi-page"><h1>Overview</h1><p>Sunday, December 27</p><div><button class="btn">Add job</button></div></div>
 ```
 
-First thing in `main`. The last element moves to the right, so put the buttons in one `div`.
+For screens with no lead. First thing in `marconi-main`. The last element moves to the right, so put the buttons in one `div`.
+
+### Screen parts
+
+Each is shown in full in `screens/`.
+
+| Class | What it is | Notes |
+|---|---|---|
+| `marconi-main` | the content column | Goes around everything under the bar except a lead. Same width as the bar. |
+| `marconi-lead` | the opening sentence | An `h1`, one line of `p`, and `marconi-actions`. Add `data-state="clear"` when nothing needs doing. One per app, on its first screen. |
+| `marconi-dial` | days side by side | An `ol` with one `li` a day, `style="--n:2"` for how much happened, up to 4. `data-when` is `today` or `next`; without it, the day is past. Label a few days with a `span`. Needs `role="img"` and an `aria-label` that says it in words. |
+| `marconi-sheet` | labels down the side | One `section` per group: a `header` with an `h2` and maybe a `p`, then a `div`. |
+| `marconi-rows` | things to act on | An `li` holds `.what` (a `strong` and a `small`), then a `time`, status or button. To open in place, put the row in `details > summary`. `data-size="sm"` for a log, with the `time` first. |
+| `marconi-readout` | figures | A `dl`, most important first. Three at most. |
+| `marconi-facts` | names and values | A `dl`. |
+| `marconi-filter` | links that narrow a list | Mark the current one with `aria-current`. Put counts in `small`. |
+| `marconi-shelf` | a collection | A `ul`. |
+| `marconi-split` | main column and side column | Two to one. |
+| `marconi-dock` | save bar | Last thing in a long `form`. Stays at the bottom of the window. |
+| `marconi-actions` | buttons in a row | Main one first. |
 
 ### Status
 
@@ -127,31 +175,31 @@ The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
 | Variable | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `--background` | `#ffffff` | `#1b1b1b` | The page. |
-| `--foreground` | `#233718` | `#f1f1ee` | Text and heavy rules on background, card, popover and muted. |
+| `--foreground` | `#242424` | `#f1f1ee` | Text and heavy rules on background, card, popover and muted. |
 | `--card` | `#f2fbf6` | `#242424` | Cards. A flat fill with no outline, on background. |
-| `--card-foreground` | `#233718` | `#f1f1ee` | Text on card. |
+| `--card-foreground` | `#242424` | `#f1f1ee` | Text on card. |
 | `--popover` | `#ffffff` | `#2b2b2b` | Dialogs, menus, toasts. |
-| `--popover-foreground` | `#233718` | `#f1f1ee` | Text on popover. |
+| `--popover-foreground` | `#242424` | `#f1f1ee` | Text on popover. |
 | `--primary` | `#077199` | `#1da8e7` | The main button, links, checked controls. One main button per screen. |
 | `--primary-foreground` | `#ffffff` | `#121212` | Text on primary. |
 | `--secondary` | `#e2faee` | `#353535` | Secondary buttons and table heads. |
-| `--secondary-foreground` | `#233718` | `#f1f1ee` | Text on secondary. |
+| `--secondary-foreground` | `#242424` | `#f1f1ee` | Text on secondary. |
 | `--muted` | `#e6f6ec` | `#2b2b2b` | Quiet fills: row hover, code. |
-| `--muted-foreground` | `#55664c` | `#b3b3ae` | Help text, dates, captions on background, card, popover, muted and secondary. |
+| `--muted-foreground` | `#595955` | `#b3b3ae` | Help text, dates, captions on background, card, popover, muted and secondary. |
 | `--accent` | `#e2faee` | `#353535` | Hover and open states in menus and lists. |
-| `--accent-foreground` | `#233718` | `#f1f1ee` | Text on accent. |
-| `--destructive` | `#d13c23` | `#ec997a` | The one thing that needs the reader: an error, a failure, a delete. Text on background and card only. |
+| `--accent-foreground` | `#242424` | `#f1f1ee` | Text on accent. |
+| `--destructive` | `#c2341c` | `#ec997a` | The one thing that needs the reader: an error, a failure, a delete. Text on background and card only. |
 | `--destructive-foreground` | `#ffffff` | `#121212` | Text on a solid destructive fill. An addition to the shadcn set. |
 | `--warning` | `#cc9449` | `#dea954` | Due soon. A fill with a foreground outline, never text. An addition to the shadcn set. |
-| `--warning-foreground` | `#233718` | `#121212` | Text on warning. An addition to the shadcn set. |
-| `--border` | `#c3d6ca` | `#3d3d3d` | Between table rows, and around alerts and menus. Too faint to carry meaning alone. |
-| `--input` | `#718069` | `#8a8a8a` | Edges of fields, checkboxes and switches that are off. |
+| `--warning-foreground` | `#242424` | `#121212` | Text on warning. An addition to the shadcn set. |
+| `--border` | `#d9d9d3` | `#3d3d3d` | Between table rows, and around alerts and menus. Too faint to carry meaning alone. |
+| `--input` | `#767671` | `#8a8a8a` | Edges of fields, checkboxes and switches that are off. |
 | `--ring` | `#077199` | `#1da8e7` | The focus outline. |
-| `--chart-1` | `#077199` | `#1da8e7` | First chart series, and the only color of a one-series chart. |
+| `--chart-1` | `#077199` | `#1da8e7` | First of several series. A chart with one series uses primary. |
 | `--chart-2` | `#c07719` | `#c07719` | Second series. |
 | `--chart-3` | `#19998c` | `#19998c` | Third series. |
 | `--chart-4` | `#771999` | `#9772c1` | Fourth series. |
-| `--chart-5` | `#6da544` | `#6da544` | Fifth series. Just under 3:1 on white, so print its value beside it. |
+| `--chart-5` | `#5a9139` | `#6da544` | Fifth series. |
 | `--sidebar` | `#242424` | `#121212` | The sidebar and the top bar. Charcoal in light mode, near-black in dark. |
 | `--sidebar-foreground` | `#f1f1ee` | `#f1f1ee` | Text and icons on sidebar. |
 | `--sidebar-primary` | `#1da8e7` | `#1da8e7` | The dot on the current page. |
@@ -161,12 +209,26 @@ The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
 | `--sidebar-border` | `#3d3d3d` | `#2b2b2b` | Dividers in the sidebar. |
 | `--sidebar-ring` | `#1da8e7` | `#1da8e7` | Focus outline in the sidebar. |
 
+### App colors
+
+| `data-app` | Light | Dark |
+| --- | --- | --- |
+| `blue` (the default) | `#077199` | `#1da8e7` |
+| `amber` | `#96560a` | `#e3a24c` |
+| `teal` | `#0b6e65` | `#3cc0ae` |
+| `plum` | `#771999` | `#cb93e6` |
+| `green` | `#3d6b1e` | `#8dc56b` |
+
 ### Type
 
 | Variable | Size | Weight | Use |
 | --- | --- | --- | --- |
+| `--type-lead` | 68px | 800 | The headline on a lead. Shrinks on phones. |
+| `--type-figure` | 96px | 800 | The first figure in a readout. |
 | `--type-stat` | 42px | 750 | The figure in a stat card. |
 | `--type-page-title` | 42px | 750 | The h1 of a screen. Sentence case. |
+| `--type-group` | 26px | 750 | The label beside a section of a sheet. |
+| `--type-row` | 22px | 650 | The title of a row. |
 | `--type-app-name` | 40px | 400 | The app's name in the sidebar. |
 | `--type-app-name-lg` | 72px | 400 | The app's name on a sign-in screen. |
 | `--type-empty-title` | 38px | 400 | The title of an empty state. |

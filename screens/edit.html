@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Edit: a form with its save button always in reach. Sample data. No script. -->
+<html lang="en" data-app="plum"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Write, Crosspost</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+<link rel="stylesheet" href="../marconi.css"></head><body>
+<header class="marconi-bar">
+  <div>
+    <a class="marconi-app" href="#"><strong>Crosspost</strong></a>
+    <nav aria-label="Main">
+      <a href="#">Queue</a>
+      <a href="#" aria-current="page">Write</a>
+      <a href="#">Sent</a>
+      <a href="#">Accounts</a>
+    </nav>
+    <form>you@example.com <button class="btn" data-variant="link" data-size="xs">Sign out</button></form>
+  </div>
+</header>
+<main>
+<div class="marconi-main">
+<div class="marconi-page"><h1>Write a post</h1></div>
+<form style="display:grid;gap:42px" onsubmit="return false"><div class="marconi-sheet">
+<section><header><h2>Post</h2><p>The same everywhere, unless you change it below</p></header><div><div class="field"><label for="p">Text</label><textarea id="p" rows="6">I gave my jack-o'-lantern a voice, a camera and a personality, and let it insult trick-or-treaters for six hours.</textarea><p>113 characters</p></div></div></section>
+<section><header><h2>Where</h2></header><div><div class="marconi-actions" style="gap:26px"><div class="field" data-orientation="horizontal" style="width:auto"><input id="x" type="checkbox" checked><label for="x">X</label></div><div class="field" data-orientation="horizontal" style="width:auto"><input id="li" type="checkbox" checked><label for="li">LinkedIn</label></div><div class="field" data-orientation="horizontal" style="width:auto"><input id="bs" type="checkbox"><label for="bs">Bluesky</label></div></div><details><summary>Change the LinkedIn version</summary><div style="margin-top:16px"><div class="field"><label for="lt">LinkedIn text</label><textarea id=lt rows=4></textarea></div></div></details></div></section>
+<section><header><h2>When</h2></header><div><div style="max-width:320px"><div class="field"><label for="w">Send at</label><input id="w" type="datetime-local" value="2026-12-29T08:40"><p>Pacific time</p></div></div></div></section>
+</div><div class="marconi-dock"><span><span class="marconi-status">Saved 2:26 PM</span></span><span class="marconi-actions"><button class="btn" data-variant="outline">Save draft</button><button class="btn">Schedule</button></span></div></form>
+</div>
+</main>
+</body></html>

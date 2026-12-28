@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Log: what happened, newest first. Sample data. No script. -->
+<html lang="en" data-app="blue"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Audit log, Gateway</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/basecoat-css@1.4.5/dist/basecoat.cdn.min.css">
+<link rel="stylesheet" href="../marconi.css"></head><body>
+<header class="marconi-bar">
+  <div>
+    <a class="marconi-app" href="#"><strong>Gateway</strong></a>
+    <nav aria-label="Main">
+      <a href="#">Agents</a>
+      <a href="#">Connections</a>
+      <a href="#">Tools</a>
+      <a href="#" aria-current="page">Audit log</a>
+    </nav>
+    <form>you@example.com <button class="btn" data-variant="link" data-size="xs">Sign out</button></form>
+  </div>
+</header>
+<main>
+<div class="marconi-main">
+<div class="marconi-page"><h1>Audit log</h1><p>Kept for 90 days</p></div>
+<nav class="marconi-filter" aria-label="Filter"><a href="#" aria-current="true">Everything <small>1,302</small></a><a href="#">Refused <small>18</small></a><a href="#">Changes <small>4</small></a></nav>
+<div class="marconi-sheet">
+<section><header><h2>Today</h2><p>Dec 28</p></header><div><ul class="marconi-rows" data-size="sm"><li><time>2:26</time><span class="what"><strong>Read a calendar event</strong><small>Desktop client</small></span></li>
+<li><time>2:24</time><span class="what"><strong>Tried to delete a message</strong><small>Desktop client. Not allowed by its grants.</small></span><span class="marconi-status" data-state="fail">Refused</span></li>
+<li><time>9:02</time><span class="what"><strong>Listed calendars</strong><small>Desktop client</small></span></li></ul></div></section>
+<section><header><h2>Yesterday</h2><p>Dec 27</p></header><div><ul class="marconi-rows" data-size="sm"><li><time>22:31</time><span class="what"><strong>You turned off Files</strong><small>For Desktop client</small></span><span class="marconi-status" data-state="open">Change</span></li>
+<li><time>22:14</time><span class="what"><strong>Searched mail</strong><small>Desktop client</small></span></li>
+<li><time>21:55</time><span class="what"><strong>Approved a new client</strong><small>Desktop client</small></span><span class="marconi-status" data-state="open">Change</span></li></ul></div></section>
+</div>
+</div>
+</main>
+</body></html>

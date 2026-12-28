@@ -8,6 +8,7 @@ const read = f => readFileSync(at(f), 'utf8');
 const tokens = JSON.parse(read('tokens.json'));
 const { version } = JSON.parse(read('package.json'));
 const colors = tokens.color.tokens;
+const apps = tokens.apps.tokens;
 const color = (theme, name) => {
   const t = colors.find(t => t.name === name);
   if (!/^#[0-9a-f]{6}$/i.test(t?.value?.[theme] ?? '')) throw new Error(`${name} needs a six-digit hex value for ${theme}`);
@@ -33,13 +34,20 @@ const pairs = [
   ['sidebar-ring', 'sidebar', 3],
   ...[1, 2, 3, 4, 5].map(n => [`chart-${n}`, 'card', 3, 'warn']),
 ];
+// Each app has one color. Everything tinted is mixed from it.
+const mix = (hex, percent) => '#' + [1, 3, 5].map(i => Math.round(255 + (parseInt(hex.slice(i, i + 2), 16) - 255) * percent / 100).toString(16).padStart(2, '0')).join('');
+const appColors = (app, theme) => theme === 'light'
+  ? { primary: app.light, 'primary-foreground': '#ffffff', ring: app.light, card: mix(app.light, 6), muted: mix(app.light, 9), secondary: mix(app.light, 14), accent: mix(app.light, 14), lead: app.light, 'lead-foreground': '#ffffff', 'sidebar-primary': app.dark, 'sidebar-ring': app.dark }
+  : { primary: app.dark, 'primary-foreground': '#121212', ring: app.dark, lead: app.light, 'lead-foreground': '#ffffff', 'sidebar-primary': app.dark, 'sidebar-ring': app.dark };
 let failed = false;
-for (const { id } of tokens.color.themes)
-  for (const [front, back, least, level] of pairs) {
-    const ratio = contrast(color(id, front), color(id, back));
+for (const { id } of tokens.color.themes) for (const app of apps)
+  for (const [front, back, least, level] of [...pairs, ['lead-foreground', 'lead', 4.5], ['sidebar-foreground', 'sidebar', 4.5]]) {
+    const own = appColors(app, id);
+    const get = name => own[name] ?? color(id, name);
+    const ratio = contrast(get(front), get(back));
     if (ratio >= least) continue;
     if (level !== 'warn') failed = true;
-    console.error(`${level === 'warn' ? 'warning' : 'error'}: ${id}: ${front} on ${back} is ${ratio.toFixed(2)}, needs ${least}`);
+    console.error(`${level === 'warn' ? 'warning' : 'error'}: ${app.name} ${id}: ${front} on ${back} is ${ratio.toFixed(2)}, needs ${least}`);
   }
 if (failed) {
   console.error('Nothing written.');
@@ -54,7 +62,9 @@ const style = name => styles.find(s => s.name === name);
 const icon = (theme, path) =>
   `url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23${color(theme, 'muted-foreground').slice(1)}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>')`;
 const themed = theme => [
-  ...colors.map(t => `--${t.name}: ${color(theme, t.name)};`),
+  ...colors.map(t => `--${t.name}: ${appColors(apps[0], theme)[t.name] ?? color(theme, t.name)};`),
+  `--lead: ${apps[0].light};`,
+  '--lead-foreground: #ffffff;',
   `--chevron-down-icon: ${icon(theme, 'm6 9 6 6 6-6')};`,
   `--chevron-down-icon-50: ${icon(theme, 'm6 9 6 6 6-6')};`,
   `--check-icon: ${icon(theme, 'M20 6 9 17l-5-5')};`,
@@ -72,6 +82,7 @@ const css = [
     ...themed('light'),
   ]),
   block('.dark', ['color-scheme: dark;', ...themed('dark')]),
+  apps.slice(1).map(app => ['light', 'dark'].map(theme => `${theme === 'dark' ? '.dark' : ''}[data-app='${app.name}'] { ${Object.entries(appColors(app, theme)).map(([k, v]) => `--${k}: ${v};`).join(' ')} }\n`).join('')).join(''),
   read('src/marconi.css'),
 ].join('\n');
 
@@ -85,6 +96,7 @@ const between = (file, text) => {
 const table = (head, rows) => [head, head.map(() => '---'), ...rows].map(r => `| ${r.join(' | ')} |`).join('\n');
 const docs = between('docs.md', [
   '### Colors\n', table(['Variable', 'Light', 'Dark', 'Use'], colors.map(t => [`\`--${t.name}\``, `\`${t.value.light}\``, `\`${t.value.dark}\``, t.usage])),
+  '\n### App colors\n', table(['`data-app`', 'Light', 'Dark'], apps.map(a => [`\`${a.name}\`${a.usage ? ` (${a.usage.replace('.', '').toLowerCase()})` : ''}`, `\`${a.light}\``, `\`${a.dark}\``])),
   '\n### Type\n', table(['Variable', 'Size', 'Weight', 'Use'], styles.map(s => [`\`--type-${s.name}\``, s.fontSize, s.fontWeight, s.usage])),
   '\n### Space, edges and icons\n', table(['Variable', 'Value', 'Use'], flat.map(t => [`\`--${t.name}\``, `\`${t.value}\``, t.usage])),
 ].join('\n'));
