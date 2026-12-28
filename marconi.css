@@ -5,6 +5,7 @@
 @font-face { font-family: 'Sofia Sans'; src: url('./fonts/SofiaSans-Italic.woff2') format('woff2'); font-weight: 1 1000; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Sofia Sans Extra Condensed'; src: url('./fonts/SofiaSansExtraCondensed.woff2') format('woff2'); font-weight: 1 1000; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Red Hat Mono'; src: url('./fonts/RedHatMono.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Sacramento'; src: url('./fonts/Sacramento.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
   --radius: 0px;
@@ -27,9 +28,12 @@
   --font-sans: "Sofia Sans", "Helvetica Neue", Arial, sans-serif;
   --font-heading: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
   --font-mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
+  --font-script: "Sacramento", cursive;
   --type-stat: 750 2.625rem/1 var(--font-heading);
   --type-page-title: 750 1.625rem/1.1 var(--font-heading);
-  --type-app-name: 800 1.625rem/1 var(--font-heading);
+  --type-app-name: 400 2.5rem/1 var(--font-script);
+  --type-app-name-lg: 400 4.5rem/1 var(--font-script);
+  --type-empty-title: 400 2.375rem/1.1 var(--font-script);
   --type-section: 650 1rem/1.4 var(--font-sans);
   --type-body: 400 0.9375rem/1.45 var(--font-sans);
   --type-label: 550 0.9375rem/1.25 var(--font-sans);
@@ -150,7 +154,8 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 :is(.field > input, .input)[type='range']::-moz-range-thumb { background: var(--primary); }
 .progress { background: var(--border); height: var(--rule-heavy); border-radius: 0; }
 .progress > span { border-radius: 0; }
-.card > header > :is(h2, h3), .dialog > * > header > h2, .alert-dialog > * > header > h2, .empty :is(h2, h3) { font-size: 1rem; font-weight: 650; letter-spacing: 0; }
+.card > header > :is(h2, h3), .dialog > * > header > h2, .alert-dialog > * > header > h2 { font-size: 1rem; font-weight: 650; letter-spacing: 0; }
+.empty > header > :is(h2, h3) { font: var(--type-empty-title); letter-spacing: 0; }
 .table { font-variant-numeric: tabular-nums; }
 .table thead th { background: var(--secondary); font-weight: 650; }
 .table thead tr { border-bottom: var(--rule-mid) solid var(--foreground); }
@@ -163,7 +168,8 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 
 /* Additions: things Basecoat does not have. */
 .marconi-app { display: grid; gap: var(--space-3); padding: 8px; }
-.marconi-app strong { font: var(--type-app-name); letter-spacing: .03em; text-transform: uppercase; }
+.marconi-app strong { font: var(--type-app-name); }
+.marconi-app[data-size='lg'] strong { font: var(--type-app-name-lg); }
 .marconi-tape { display: block; height: 7px; background: currentColor; -webkit-mask: var(--tape) 0 0 / auto 100% repeat-x; mask: var(--tape) 0 0 / auto 100% repeat-x; }
 .marconi-page { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); border-top: var(--rule-heavy) solid var(--foreground); padding-block: var(--space-4); }
 .marconi-page h1 { margin: 0; font: var(--type-page-title); }

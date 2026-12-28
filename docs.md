@@ -9,7 +9,8 @@ Basecoat is the component library. Marconi is a theme over it, plus a few small 
 - One main button to a screen, and one destructive alert.
 - Corners are square. Only dots, radio buttons, and switch and slider handles are round.
 - No shadows or gradients. Separate things with space first, then a hairline, then a card. Don't put a card in a card.
-- Sentence case everywhere. The app's name in the sidebar is the one place for capitals.
+- Sentence case everywhere.
+- The script face, Sacramento, is for the app's name and empty-state titles. It's too thin for anything else, and for anything under 32px.
 - When all is well, a screen has no color but the main button. Color beyond that means something.
 
 ## Dark mode
@@ -25,7 +26,7 @@ Put `class="dark"` on `html`. Every color has a dark value, so apps need no dark
 <script>document.getElementById('tape').outerHTML = Marconi.tape('Garden')</script>
 ```
 
-Goes in the sidebar's `header`. `Marconi.tape()` is in `marconi.js` and returns a line whose dots are spaced by the name, so each app's is its own. It's decoration, so always show the name as text too. If the app sets a content security policy, `img-src` has to allow `data:`.
+Goes in the sidebar's `header`. On a sign-in screen, add `data-size="lg"` to the `div` for the large version. `Marconi.tape()` is in `marconi.js` and returns a line whose dots are spaced by the name, so each app's is its own. It's decoration, so always show the name as text too. If the app sets a content security policy, `img-src` has to allow `data:`.
 
 ### Page header
 
@@ -79,6 +80,7 @@ For ratings people give, always out of 8. For anything measured, use a number or
 - **Focus:** a solid 2px outline on everything, in place of Basecoat's soft ring.
 - **Destructive buttons and badges:** solid. Basecoat's tint is too faint in these colors.
 - **Tables:** a tinted head with a 2px rule under it, and figures that line up.
+- **Empty states:** the title is in script. Keep it to a few words, and put anything that matters in the text under it.
 - **Sidebar:** a dot marks the link with `aria-current="page"`. The column is dark in both themes.
 - **Sliders and progress:** a thin line.
 - **Text:** `text-sm` is 15px and `text-xs` is 13px, up from 14 and 12.
@@ -144,7 +146,9 @@ The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
 | --- | --- | --- | --- |
 | `--type-stat` | 42px | 750 | The figure in a stat card. |
 | `--type-page-title` | 26px | 750 | The h1 of a screen. Sentence case. |
-| `--type-app-name` | 26px | 800 | The app name at the top of the sidebar. The only capitals. |
+| `--type-app-name` | 40px | 400 | The app's name in the sidebar. |
+| `--type-app-name-lg` | 72px | 400 | The app's name on a sign-in screen. |
+| `--type-empty-title` | 38px | 400 | The title of an empty state. |
 | `--type-section` | 16px | 650 | Card, dialog and section titles. |
 | `--type-body` | 15px | 400 | Everything else: tables, forms, menus. This is Basecoat's text-sm. |
 | `--type-label` | 15px | 550 | Buttons and field labels. |

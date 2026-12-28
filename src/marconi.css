@@ -31,7 +31,8 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 :is(.field > input, .input)[type='range']::-moz-range-thumb { background: var(--primary); }
 .progress { background: var(--border); height: var(--rule-heavy); border-radius: 0; }
 .progress > span { border-radius: 0; }
-.card > header > :is(h2, h3), .dialog > * > header > h2, .alert-dialog > * > header > h2, .empty :is(h2, h3) { font-size: 1rem; font-weight: 650; letter-spacing: 0; }
+.card > header > :is(h2, h3), .dialog > * > header > h2, .alert-dialog > * > header > h2 { font-size: 1rem; font-weight: 650; letter-spacing: 0; }
+.empty > header > :is(h2, h3) { font: var(--type-empty-title); letter-spacing: 0; }
 .table { font-variant-numeric: tabular-nums; }
 .table thead th { background: var(--secondary); font-weight: 650; }
 .table thead tr { border-bottom: var(--rule-mid) solid var(--foreground); }
@@ -44,7 +45,8 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 
 /* Additions: things Basecoat does not have. */
 .marconi-app { display: grid; gap: var(--space-3); padding: 8px; }
-.marconi-app strong { font: var(--type-app-name); letter-spacing: .03em; text-transform: uppercase; }
+.marconi-app strong { font: var(--type-app-name); }
+.marconi-app[data-size='lg'] strong { font: var(--type-app-name-lg); }
 .marconi-tape { display: block; height: 7px; background: currentColor; -webkit-mask: var(--tape) 0 0 / auto 100% repeat-x; mask: var(--tape) 0 0 / auto 100% repeat-x; }
 .marconi-page { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); border-top: var(--rule-heavy) solid var(--foreground); padding-block: var(--space-4); }
 .marconi-page h1 { margin: 0; font: var(--type-page-title); }
