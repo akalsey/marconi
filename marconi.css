@@ -30,7 +30,7 @@
   --font-mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
   --font-script: "Sacramento", cursive;
   --type-stat: 750 2.625rem/1 var(--font-heading);
-  --type-page-title: 750 1.625rem/1.1 var(--font-heading);
+  --type-page-title: 750 2.625rem/1 var(--font-heading);
   --type-app-name: 400 2.5rem/1 var(--font-script);
   --type-app-name-lg: 400 4.5rem/1 var(--font-script);
   --type-empty-title: 400 2.375rem/1.1 var(--font-script);
@@ -43,7 +43,7 @@
   --text-xs: 0.8125rem;
   --background: #ffffff;
   --foreground: #233718;
-  --card: #ffffff;
+  --card: #f2fbf6;
   --card-foreground: #233718;
   --popover: #ffffff;
   --popover-foreground: #233718;
@@ -51,7 +51,7 @@
   --primary-foreground: #ffffff;
   --secondary: #e2faee;
   --secondary-foreground: #233718;
-  --muted: #f2fbf6;
+  --muted: #e6f6ec;
   --muted-foreground: #55664c;
   --accent: #e2faee;
   --accent-foreground: #233718;
@@ -129,7 +129,7 @@
 :root { --scrollbar-radius: 0; }
 body { font: var(--type-body); }
 :is(a, button, input, select, textarea, summary, [role='tab'], [tabindex]):focus-visible { outline: var(--rule-mid) solid var(--ring); outline-offset: 2px; --tw-ring-shadow: 0 0 #0000; }
-.sidebar :focus-visible { outline-color: var(--sidebar-ring); }
+:is(.sidebar, .marconi-bar) :focus-visible { outline-color: var(--sidebar-ring); }
 svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--icon-stroke); }
 :is(.badge, .btn[data-size='xs'], .btn[data-size='icon-xs']) svg.lucide, svg.lucide.marconi-size-xs { stroke-width: var(--icon-stroke-xs); }
 .marconi-size-xs { width: var(--icon-xs); height: var(--icon-xs); }
@@ -163,9 +163,11 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 .progress > span { border-radius: 0; }
 .card > header > :is(h2, h3), .dialog > * > header > h2, .alert-dialog > * > header > h2 { font-size: 1rem; font-weight: 650; letter-spacing: 0; }
 .empty > header > :is(h2, h3) { font: var(--type-empty-title); letter-spacing: 0; }
+.card { border: 0; --tw-ring-shadow: 0 0 #0000; }
 .table { font-variant-numeric: tabular-nums; }
-.table thead th { background: var(--secondary); font-weight: 650; }
-.table thead tr { border-bottom: var(--rule-mid) solid var(--foreground); }
+/* A heading row is any row with no td, so it works without a thead. */
+.table tr:not(:has(> td)) > th { background: var(--secondary); font-weight: 650; }
+.table tr:not(:has(> td)) { border-bottom: 0; }
 .table .num { text-align: end; }
 .sidebar > nav li > a[aria-current='page']::after { content: ''; flex: none; width: 8px; height: 8px; margin-inline-start: auto; border-radius: var(--radius-dot); background: var(--sidebar-primary); }
 .sidebar .btn[data-variant='ghost'] { justify-content: flex-start; color: var(--sidebar-foreground); }
@@ -178,10 +180,24 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 .marconi-app strong { font: var(--type-app-name); }
 .marconi-app[data-size='lg'] strong { font: var(--type-app-name-lg); }
 .marconi-tape { display: block; height: 7px; background: currentColor; -webkit-mask: var(--tape) 0 0 / auto 100% repeat-x; mask: var(--tape) 0 0 / auto 100% repeat-x; }
-.marconi-page { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); border-top: var(--rule-heavy) solid var(--foreground); padding-block: var(--space-4); }
+/* Top bar, for apps without a sidebar: name, links, account, then the dotted line across the full width. No script needed. */
+.marconi-bar { background: var(--sidebar); color: var(--sidebar-foreground); padding-block: var(--space-4) var(--space-3); }
+.marconi-bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); max-width: var(--marconi-width, 1200px); margin: 0 auto var(--space-3); padding-inline: var(--space-4); }
+.marconi-bar .marconi-app { padding: 0; color: inherit; text-decoration: none; }
+.marconi-bar nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.marconi-bar nav a { display: inline-flex; align-items: center; gap: var(--space-2); padding: 8px 10px; color: inherit; font: var(--type-label); text-decoration: none; }
+.marconi-bar nav a:is(:hover, [aria-current]) { background: var(--sidebar-accent); }
+.marconi-bar nav a[aria-current]::before { content: ''; width: 8px; height: 8px; border-radius: var(--radius-dot); background: var(--sidebar-primary); }
+.marconi-bar > div > :last-child:not(nav, .marconi-app) { margin-inline-start: auto; }
+.marconi-bar .btn[data-variant='link'] { color: var(--sidebar-primary); }
+@media (max-width: 767px) {
+  .marconi-bar nav { order: 1; flex: 0 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .marconi-bar nav a { flex: none; }
+}
+.marconi-page { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-block: var(--space-4); }
 .marconi-page h1 { margin: 0; font: var(--type-page-title); }
 .marconi-page p { margin: 0; color: var(--muted-foreground); }
-.marconi-page > :last-child:not(:first-child) { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.marconi-page > :last-child:not(:first-child, p) { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .marconi-stat { display: grid; gap: var(--space-1); }
 .marconi-stat b { font: var(--type-stat); font-variant-numeric: tabular-nums; }
 .marconi-stat small { font-size: var(--text-xs); color: var(--muted-foreground); }

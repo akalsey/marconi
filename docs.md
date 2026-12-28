@@ -6,9 +6,12 @@ Basecoat is the component library. Marconi is a theme over it, plus a few small 
 
 - Write Basecoat markup. Check there before making a component.
 - Set colors with the variables below. Never write a hex value in an app.
-- One main button to a screen, and one destructive alert.
+- Every screen that lets you do something has one filled button, for the main thing. The rest are outline or ghost. One destructive alert at most.
 - Corners are square. Only dots, radio buttons, and switch and slider handles are round.
-- No shadows or gradients. Separate things with space first, then a hairline, then a card. Don't put a card in a card.
+- No shadows or gradients.
+- Go easy on lines. The dotted line is the only decorative one on a screen. Separate things with space, or with a card's flat fill. Hairlines go between table rows and nowhere else: not under headers, not between sections. Don't put a card in a card.
+- Every app has a dark sidebar or a dark top bar. That's where most of the color is, so without one a screen looks unfinished.
+- Tables go straight on the page, not in a card.
 - Sentence case everywhere.
 - The script face, Sacramento, is for the app's name and empty-state titles. It's too thin for anything else, and for anything under 32px.
 - When all is well, a screen has no color but the main button. Color beyond that means something.
@@ -27,6 +30,23 @@ Put `class="dark"` on `html`. Every color has a dark value, so apps need no dark
 ```
 
 Goes in the sidebar's `header`. On a sign-in screen, add `data-size="lg"` to the `div` for the large version. `Marconi.tape()` is in `marconi.js` and returns a line whose dots are spaced by the name, so each app's is its own. It's decoration, so always show the name as text too. If the app sets a content security policy, `img-src` has to allow `data:`.
+
+### Top bar
+
+For apps with a handful of pages, or that avoid JavaScript. Basecoat's sidebar needs a script to open on a phone; this doesn't.
+
+```html
+<header class="marconi-bar">
+  <div>
+    <a class="marconi-app" href="/"><strong>Garden</strong></a>
+    <nav aria-label="Main"><a href="/" aria-current="page">Beds</a><a href="/crops">Crops</a></nav>
+    <form>you@example.com <button class="btn" data-variant="link" data-size="xs">Sign out</button></form>
+  </div>
+  <!-- the output of Marconi.tape('Garden') -->
+</header>
+```
+
+It runs the full width of the window. The line under it can be made on the server or pasted in, since it's only HTML. Set `--marconi-width` to match the width of the page content; it starts at 1200px. On a phone the links become one row that scrolls sideways. Use the top bar or the sidebar, never both.
 
 ### Page header
 
@@ -76,10 +96,11 @@ For ratings people give, always out of 8. For anything measured, use a number or
 
 ## What Marconi changes in Basecoat
 
+- **Cards:** a flat fill with no outline.
 - **Edges:** radius is 0, including badges, checkboxes and progress bars. Shadows are off.
 - **Focus:** a solid 2px outline on everything, in place of Basecoat's soft ring.
 - **Destructive buttons and badges:** solid. Basecoat's tint is too faint in these colors.
-- **Tables:** a tinted head with a 2px rule under it, and figures that line up.
+- **Tables:** a tinted head with no rule under it, and figures that line up. Any row of only `th` counts as a head.
 - **Empty states:** the title is in script. Keep it to a few words, and put anything that matters in the text under it.
 - **Sidebar:** a dot marks the link with `aria-current="page"`. The column is dark in both themes.
 - **Switches and sliders:** a thin line with a dot on it. A switch is hollow when off and filled when on.
@@ -108,7 +129,7 @@ The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
 | --- | --- | --- | --- |
 | `--background` | `#ffffff` | `#1b1b1b` | The page. |
 | `--foreground` | `#233718` | `#f1f1ee` | Text and heavy rules on background, card, popover and muted. |
-| `--card` | `#ffffff` | `#242424` | Cards, on background. |
+| `--card` | `#f2fbf6` | `#242424` | Cards. A flat fill with no outline, on background. |
 | `--card-foreground` | `#233718` | `#f1f1ee` | Text on card. |
 | `--popover` | `#ffffff` | `#2b2b2b` | Dialogs, menus, toasts. |
 | `--popover-foreground` | `#233718` | `#f1f1ee` | Text on popover. |
@@ -116,7 +137,7 @@ The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
 | `--primary-foreground` | `#ffffff` | `#121212` | Text on primary. |
 | `--secondary` | `#e2faee` | `#353535` | Secondary buttons and table heads. |
 | `--secondary-foreground` | `#233718` | `#f1f1ee` | Text on secondary. |
-| `--muted` | `#f2fbf6` | `#2b2b2b` | Quiet fills: row hover, code. |
+| `--muted` | `#e6f6ec` | `#2b2b2b` | Quiet fills: row hover, code. |
 | `--muted-foreground` | `#55664c` | `#b3b3ae` | Help text, dates, captions on background, card, popover, muted and secondary. |
 | `--accent` | `#e2faee` | `#353535` | Hover and open states in menus and lists. |
 | `--accent-foreground` | `#233718` | `#f1f1ee` | Text on accent. |
@@ -124,7 +145,7 @@ The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
 | `--destructive-foreground` | `#ffffff` | `#121212` | Text on a solid destructive fill. An addition to the shadcn set. |
 | `--warning` | `#cc9449` | `#dea954` | Due soon. A fill with a foreground outline, never text. An addition to the shadcn set. |
 | `--warning-foreground` | `#233718` | `#121212` | Text on warning. An addition to the shadcn set. |
-| `--border` | `#c3d6ca` | `#3d3d3d` | Card edges, row dividers, progress track. Too faint to carry meaning alone. |
+| `--border` | `#c3d6ca` | `#3d3d3d` | Between table rows, and around alerts and menus. Too faint to carry meaning alone. |
 | `--input` | `#718069` | `#8a8a8a` | Edges of fields, checkboxes and switches that are off. |
 | `--ring` | `#077199` | `#1da8e7` | The focus outline. |
 | `--chart-1` | `#077199` | `#1da8e7` | First chart series, and the only color of a one-series chart. |
@@ -146,7 +167,7 @@ The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
 | Variable | Size | Weight | Use |
 | --- | --- | --- | --- |
 | `--type-stat` | 42px | 750 | The figure in a stat card. |
-| `--type-page-title` | 26px | 750 | The h1 of a screen. Sentence case. |
+| `--type-page-title` | 42px | 750 | The h1 of a screen. Sentence case. |
 | `--type-app-name` | 40px | 400 | The app's name in the sidebar. |
 | `--type-app-name-lg` | 72px | 400 | The app's name on a sign-in screen. |
 | `--type-empty-title` | 38px | 400 | The title of an empty state. |
@@ -169,8 +190,8 @@ The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
 | `--space-5` | `26px` | Page gutter on a desktop. Between a page header and its content. |
 | `--space-6` | `42px` | Between major sections of a screen. |
 | `--rule-hair` | `1px` | Dividers, borders, and icon strokes at 16px. |
-| `--rule-mid` | `2px` | Under a table head, under the current tab, focus outline, slider track. |
-| `--rule-heavy` | `5px` | Progress bars and the top of a page header. |
+| `--rule-mid` | `2px` | Under the current tab, focus outline, slider and switch lines. |
+| `--rule-heavy` | `5px` | Progress bars. |
 | `--icon-xs` | `12px` | Inside badges and extra-small buttons. |
 | `--icon-sm` | `16px` | Buttons, menus, sidebar, tables, alerts. The usual size. |
 | `--icon-md` | `24px` | Empty states and dialog headings. |
