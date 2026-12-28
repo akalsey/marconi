@@ -9,7 +9,7 @@ Basecoat is the component library. Marconi is a theme over it, plus a few small 
 - Every screen that lets you do something has one filled button, for the main thing. The rest are outline or ghost. One destructive alert at most.
 - Corners are square. Only dots, radio buttons, and switch and slider handles are round.
 - No shadows or gradients.
-- Go easy on lines. The dotted line is the only decorative one on a screen. Separate things with space, or with a card's flat fill. Hairlines go between table rows and nowhere else: not under headers, not between sections. Don't put a card in a card.
+- Go easy on lines. The dotted line under the app's name is the only decorative one, and it never runs the width of the window. Separate things with space, or with a card's flat fill. Hairlines go between table rows and nowhere else: not under headers, not between sections. Don't put a card in a card.
 - Every app has a dark sidebar or a dark top bar. That's where most of the color is, so without one a screen looks unfinished.
 - Tables go straight on the page, not in a card.
 - Sentence case everywhere.
@@ -42,11 +42,10 @@ For apps with a handful of pages, or that avoid JavaScript. Basecoat's sidebar n
     <nav aria-label="Main"><a href="/" aria-current="page">Beds</a><a href="/crops">Crops</a></nav>
     <form>you@example.com <button class="btn" data-variant="link" data-size="xs">Sign out</button></form>
   </div>
-  <!-- the output of Marconi.tape('Garden') -->
 </header>
 ```
 
-It runs the full width of the window. The line under it can be made on the server or pasted in, since it's only HTML. Set `--marconi-width` to match the width of the page content; it starts at 1200px. On a phone the links become one row that scrolls sideways. Use the top bar or the sidebar, never both.
+It runs the full width of the window. It has no dotted line: that belongs in the sidebar and on sign-in screens, where it's about as wide as the name. Set `--marconi-width` to match the width of the page content; it starts at 1200px. On a phone the links become one row that scrolls sideways. Use the top bar or the sidebar, never both.
 
 ### Page header
 

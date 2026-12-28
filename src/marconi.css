@@ -57,10 +57,12 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 .marconi-app strong { font: var(--type-app-name); }
 .marconi-app[data-size='lg'] strong { font: var(--type-app-name-lg); }
 .marconi-tape { display: block; height: 7px; background: currentColor; -webkit-mask: var(--tape) 0 0 / auto 100% repeat-x; mask: var(--tape) 0 0 / auto 100% repeat-x; }
-/* Top bar, for apps without a sidebar: name, links, account, then the dotted line across the full width. No script needed. */
-.marconi-bar { background: var(--sidebar); color: var(--sidebar-foreground); padding-block: var(--space-4) var(--space-3); }
-.marconi-bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); max-width: var(--marconi-width, 1200px); margin: 0 auto var(--space-3); padding-inline: var(--space-4); }
+/* Top bar, for apps without a sidebar: name, links, account. No script needed.
+   No dotted line here: stretched this wide it looks like a string of lights. */
+.marconi-bar { background: var(--sidebar); color: var(--sidebar-foreground); padding-block: var(--space-4); }
+.marconi-bar > div { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); max-width: var(--marconi-width, 1200px); margin-inline: auto; padding-inline: var(--space-4); }
 .marconi-bar .marconi-app { padding: 0; color: inherit; text-decoration: none; }
+.marconi-bar .marconi-tape { display: none; }
 .marconi-bar nav { display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .marconi-bar nav a { display: inline-flex; align-items: center; gap: var(--space-2); padding: 8px 10px; color: inherit; font: var(--type-label); text-decoration: none; }
 .marconi-bar nav a:is(:hover, [aria-current]) { background: var(--sidebar-accent); }
