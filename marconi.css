@@ -1,0 +1,172 @@
+/* Marconi: a theme for Basecoat (and other shadcn-style kits). Load it after Basecoat.
+   Made from tokens.json. Change values there first. */
+@font-face { font-family: 'Sofia Sans'; src: url('./fonts/SofiaSans.woff2') format('woff2'); font-weight: 1 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Sofia Sans'; src: url('./fonts/SofiaSans-Italic.woff2') format('woff2'); font-weight: 1 1000; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Sofia Sans Extra Condensed'; src: url('./fonts/SofiaSansExtraCondensed.woff2') format('woff2'); font-weight: 1 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Red Hat Mono'; src: url('./fonts/RedHatMono.woff2') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+
+:root {
+  --radius: 0px;
+  --radius-dot: 999px;
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 10px;
+  --space-4: 16px;
+  --space-5: 26px;
+  --space-6: 42px;
+  --rule-hair: 1px;
+  --rule-mid: 2px;
+  --rule-heavy: 5px;
+  --icon-xs: 12px;
+  --icon-sm: 16px;
+  --icon-md: 24px;
+  --icon-lg: 32px;
+  --icon-stroke: 1.5;
+  --icon-stroke-xs: 2;
+  --font-sans: "Sofia Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, Menlo, monospace;
+  --background: #ffffff;
+  --foreground: #233718;
+  --card: #ffffff;
+  --card-foreground: #233718;
+  --popover: #ffffff;
+  --popover-foreground: #233718;
+  --primary: #077199;
+  --primary-foreground: #ffffff;
+  --secondary: #e2faee;
+  --secondary-foreground: #233718;
+  --muted: #f2fbf6;
+  --muted-foreground: #55664c;
+  --accent: #e2faee;
+  --accent-foreground: #233718;
+  --destructive: #d13c23;
+  --destructive-foreground: #ffffff;
+  --warning: #cc9449;
+  --warning-foreground: #233718;
+  --border: #c3d6ca;
+  --input: #718069;
+  --ring: #077199;
+  --chart-1: #077199;
+  --chart-2: #c07719;
+  --chart-3: #19998c;
+  --chart-4: #771999;
+  --chart-5: #6da544;
+  --sidebar: #233718;
+  --sidebar-foreground: #e2faee;
+  --sidebar-primary: #acebe0;
+  --sidebar-primary-foreground: #172410;
+  --sidebar-accent: #3b5130;
+  --sidebar-accent-foreground: #e2faee;
+  --sidebar-border: #3b5130;
+  --sidebar-ring: #acebe0;
+  --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(85 102 76)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(85 102 76)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(85 102 76)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #172410;
+  --foreground: #e2faee;
+  --card: #1d2d14;
+  --card-foreground: #e2faee;
+  --popover: #233718;
+  --popover-foreground: #e2faee;
+  --primary: #acebe0;
+  --primary-foreground: #172410;
+  --secondary: #2c4320;
+  --secondary-foreground: #e2faee;
+  --muted: #233718;
+  --muted-foreground: #a9bfae;
+  --accent: #2c4320;
+  --accent-foreground: #e2faee;
+  --destructive: #ec997a;
+  --destructive-foreground: #172410;
+  --warning: #dea954;
+  --warning-foreground: #172410;
+  --border: #3b5130;
+  --input: #7d9180;
+  --ring: #acebe0;
+  --chart-1: #1da8e7;
+  --chart-2: #c07719;
+  --chart-3: #19998c;
+  --chart-4: #9772c1;
+  --chart-5: #6da544;
+  --sidebar: #0f190a;
+  --sidebar-foreground: #e2faee;
+  --sidebar-primary: #acebe0;
+  --sidebar-primary-foreground: #172410;
+  --sidebar-accent: #2c4320;
+  --sidebar-accent-foreground: #e2faee;
+  --sidebar-border: #2c4320;
+  --sidebar-ring: #acebe0;
+  --chevron-down-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(169 191 174)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --chevron-down-icon-50: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(169 191 174)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+  --check-icon: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgb(169 191 174)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>');
+}
+
+/* Basecoat adjustments. Unlayered, so they win over any Basecoat style. */
+*, ::before, ::after { --tw-shadow-color: transparent; }
+:root { --text-sm: 0.9375rem; --text-xs: 0.8125rem; --scrollbar-radius: 0; }
+body { font-family: var(--font-sans); font-size: var(--text-sm); line-height: 1.45; }
+:is(a, button, input, select, textarea, summary, [role='tab'], [tabindex]):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.sidebar :focus-visible { outline-color: var(--sidebar-ring); }
+svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--icon-stroke); }
+:is(.badge, .btn[data-size='xs'], .btn[data-size='icon-xs']) svg.lucide, svg.lucide.marconi-size-xs { stroke-width: var(--icon-stroke-xs); }
+.marconi-size-xs { width: var(--icon-xs); height: var(--icon-xs); }
+.marconi-size-sm { width: var(--icon-sm); height: var(--icon-sm); }
+.marconi-size-md { width: var(--icon-md); height: var(--icon-md); }
+.marconi-size-lg { width: var(--icon-lg); height: var(--icon-lg); }
+
+.btn { font-weight: 550; }
+.btn[data-variant='destructive'] { background: var(--destructive); color: var(--destructive-foreground); }
+.btn[data-variant='destructive']:hover { background: var(--foreground); color: var(--background); }
+.btn[data-variant='outline'] { border-color: var(--input); }
+.badge { border-radius: 0; font-variant-numeric: tabular-nums; }
+.badge[data-variant='outline'] { border-color: var(--input); }
+.badge[data-variant='destructive'] { background: var(--destructive); color: var(--destructive-foreground); }
+.badge[data-variant='warning'] { background: var(--warning); color: var(--warning-foreground); }
+:is(.field > input, .input)[role='switch'] { border-radius: 0; }
+:is(.field > input, .input)[type='checkbox'] { border-radius: 0; }
+:is(.field > input, .input)[type='range'] { --slider-track-height: 2px; --muted: var(--input); }
+:is(.field > input, .input)[type='range']::-webkit-slider-runnable-track { height: 2px; }
+:is(.field > input, .input)[type='range']::-moz-range-track { height: 2px; }
+:is(.field > input, .input)[type='range']::-webkit-slider-thumb { background: var(--primary); }
+:is(.field > input, .input)[type='range']::-moz-range-thumb { background: var(--primary); }
+.progress { background: var(--border); height: 5px; border-radius: 0; }
+.progress > span { border-radius: 0; }
+.card > header > :is(h2, h3), .dialog > * > header > h2, .alert-dialog > * > header > h2, .empty :is(h2, h3) { font-size: 1rem; font-weight: 650; letter-spacing: 0; }
+.table { font-variant-numeric: tabular-nums; }
+.table thead th { background: var(--secondary); font-weight: 650; }
+.table thead tr { border-bottom: 2px solid var(--foreground); }
+.table .num { text-align: end; }
+.sidebar > nav li > a[aria-current='page']::after { content: ''; flex: none; width: 8px; height: 8px; margin-inline-start: auto; border-radius: 999px; background: var(--sidebar-primary); }
+.sidebar .btn[data-variant='ghost'] { justify-content: flex-start; color: var(--sidebar-foreground); }
+.sidebar .btn[data-variant='ghost']:hover { background: var(--sidebar-accent); }
+.sidebar > nav h3 { color: var(--sidebar-foreground); opacity: .8; }
+@media (pointer: coarse) { .btn:not([data-size]), .sidebar > nav li > a { min-height: 44px; } }
+
+/* Additions: things Basecoat does not have. */
+.marconi-app { display: grid; gap: 10px; padding: 8px; }
+.marconi-app strong { font: 800 26px/1 var(--font-heading); letter-spacing: .03em; text-transform: uppercase; }
+.marconi-tape { display: block; max-width: 100%; height: 6px; }
+.marconi-page { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; border-top: 5px solid var(--foreground); padding-block: 16px; }
+.marconi-page h1 { margin: 0; font: 750 26px/1.1 var(--font-heading); }
+.marconi-page p { margin: 0; color: var(--muted-foreground); }
+.marconi-page > :last-child:not(:first-child) { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+.marconi-stat { display: grid; gap: 4px; }
+.marconi-stat b { font: 750 42px/1 var(--font-heading); font-variant-numeric: tabular-nums; }
+.marconi-stat small { font-size: var(--text-xs); color: var(--muted-foreground); }
+.marconi-status { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
+.marconi-status::before { content: ''; box-sizing: border-box; flex: none; align-self: center; width: 10px; height: 10px; border-radius: 999px; background: var(--foreground); }
+.marconi-status[data-state='open']::before { background: none; border: 2px solid var(--foreground); }
+.marconi-status[data-state='off'] { color: var(--muted-foreground); }
+.marconi-status[data-state='off']::before { height: 2px; border-radius: 0; background: var(--muted-foreground); }
+.marconi-status[data-state='soon']::before { background: var(--warning); border: 2px solid var(--foreground); }
+.marconi-status[data-state='fail'] { font-weight: 650; }
+.marconi-status[data-state='fail']::before { background: var(--destructive); }
+.marconi-score { display: inline-flex; align-items: center; gap: 4px; }
+.marconi-score i { width: 10px; height: 10px; border-radius: 999px; border: 2px solid var(--input); }
+.marconi-score i.on { background: var(--foreground); border-color: var(--foreground); }
+.marconi-score b { margin-inline-start: 6px; font-variant-numeric: tabular-nums; }
