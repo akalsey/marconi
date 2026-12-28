@@ -76,13 +76,14 @@ For ratings people give, always out of 8. For anything measured, use a number or
 
 ## What Marconi changes in Basecoat
 
-- **Edges:** radius is 0, including badges, checkboxes, switches and progress bars. Shadows are off.
+- **Edges:** radius is 0, including badges, checkboxes and progress bars. Shadows are off.
 - **Focus:** a solid 2px outline on everything, in place of Basecoat's soft ring.
 - **Destructive buttons and badges:** solid. Basecoat's tint is too faint in these colors.
 - **Tables:** a tinted head with a 2px rule under it, and figures that line up.
 - **Empty states:** the title is in script. Keep it to a few words, and put anything that matters in the text under it.
 - **Sidebar:** a dot marks the link with `aria-current="page"`. The column is dark in both themes.
-- **Sliders and progress:** a thin line.
+- **Switches and sliders:** a thin line with a dot on it. A switch is hollow when off and filled when on.
+- **Progress:** a thin bar.
 - **Text:** `text-sm` is 15px and `text-xs` is 13px, up from 14 and 12.
 - **Touch screens:** default buttons and sidebar links are at least 44px tall.
 

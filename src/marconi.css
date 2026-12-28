@@ -5,7 +5,7 @@
 *, ::before, ::after { --tw-shadow-color: transparent; }
 :root { --scrollbar-radius: 0; }
 body { font: var(--type-body); }
-:is(a, button, input, select, textarea, summary, [role='tab'], [tabindex]):focus-visible { outline: var(--rule-mid) solid var(--ring); outline-offset: 2px; }
+:is(a, button, input, select, textarea, summary, [role='tab'], [tabindex]):focus-visible { outline: var(--rule-mid) solid var(--ring); outline-offset: 2px; --tw-ring-shadow: 0 0 #0000; }
 .sidebar :focus-visible { outline-color: var(--sidebar-ring); }
 svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--icon-stroke); }
 :is(.badge, .btn[data-size='xs'], .btn[data-size='icon-xs']) svg.lucide, svg.lucide.marconi-size-xs { stroke-width: var(--icon-stroke-xs); }
@@ -22,13 +22,20 @@ svg.lucide, svg[stroke='currentColor'][stroke-width='2'] { stroke-width: var(--i
 .badge[data-variant='outline'] { border-color: var(--input); }
 .badge[data-variant='destructive'] { background: var(--destructive); color: var(--destructive-foreground); }
 .badge[data-variant='warning'] { background: var(--warning); color: var(--warning-foreground); }
-:is(.field > input, .input)[role='switch'] { border-radius: 0; }
-:is(.field > input, .input)[type='checkbox'] { border-radius: 0; }
+/* Switch: a line with a dot on it. Hollow at the start for off, filled at the end for on. */
+:is(.field > input, .input)[type='checkbox'][role='switch'] { --switch: var(--input); border: 0; background: linear-gradient(var(--switch), var(--switch)) center / 100% var(--rule-mid) no-repeat; }
+:is(.field > input, .input)[type='checkbox'][role='switch']:checked { --switch: var(--primary); }
+:is(.field > input, .input)[type='checkbox'][role='switch']::before { box-sizing: border-box; border: var(--rule-mid) solid var(--switch); border-radius: var(--radius-dot); background: var(--background); translate: 0; }
+:is(.field > input, .input)[type='checkbox'][role='switch']:not([data-size='sm'])::before { width: 16px; height: 16px; }
+:is(.field > input, .input)[type='checkbox'][role='switch'][data-size='sm']::before { width: 12px; height: 12px; }
+:is(.field > input, .input)[type='checkbox'][role='switch']:checked::before { background: var(--switch); translate: 100%; }
+:is(.field > input, .input)[type='checkbox'][role='switch']:checked:dir(rtl)::before { translate: -100%; }
+:is(.field > input, .input)[type='checkbox']:not([role='switch']) { border-radius: 0; }
 :is(.field > input, .input)[type='range'] { --slider-track-height: var(--rule-mid); --muted: var(--input); }
 :is(.field > input, .input)[type='range']::-webkit-slider-runnable-track { height: var(--rule-mid); }
 :is(.field > input, .input)[type='range']::-moz-range-track { height: var(--rule-mid); }
-:is(.field > input, .input)[type='range']::-webkit-slider-thumb { background: var(--primary); }
-:is(.field > input, .input)[type='range']::-moz-range-thumb { background: var(--primary); }
+:is(.field > input, .input)[type='range']::-webkit-slider-thumb { border-radius: var(--radius-dot); background: var(--primary); }
+:is(.field > input, .input)[type='range']::-moz-range-thumb { border-radius: var(--radius-dot); background: var(--primary); }
 .progress { background: var(--border); height: var(--rule-heavy); border-radius: 0; }
 .progress > span { border-radius: 0; }
 .card > header > :is(h2, h3), .dialog > * > header > h2, .alert-dialog > * > header > h2 { font-size: 1rem; font-weight: 650; letter-spacing: 0; }
