@@ -18,7 +18,7 @@ Basecoat is the component library. Marconi is a theme over it, plus a few small 
 
 ## Dark mode
 
-Put `class="dark"` on `html`. Every color has a dark value, so apps need no dark rules of their own. Light mode is green-black on white with a dark green sidebar. Dark mode is neutral charcoal.
+Put `class="dark"` on `html`. Every color has a dark value, so apps need no dark rules of their own. Light mode is green-black text on white, with pale green fills and a charcoal sidebar or top bar. Dark mode is neutral charcoal throughout.
 
 ## What Marconi adds
 
@@ -152,14 +152,14 @@ The `--type-` variables are whole `font` values: `font: var(--type-page-title)`.
 | `--chart-3` | `#19998c` | `#19998c` | Third series. |
 | `--chart-4` | `#771999` | `#9772c1` | Fourth series. |
 | `--chart-5` | `#6da544` | `#6da544` | Fifth series. Just under 3:1 on white, so print its value beside it. |
-| `--sidebar` | `#233718` | `#121212` | The navigation column. Dark in both themes. |
-| `--sidebar-foreground` | `#e2faee` | `#f1f1ee` | Text and icons on sidebar. |
-| `--sidebar-primary` | `#acebe0` | `#1da8e7` | The dot on the current page. |
-| `--sidebar-primary-foreground` | `#172410` | `#121212` | Text on sidebar-primary. |
-| `--sidebar-accent` | `#3b5130` | `#2b2b2b` | Hovered and current item in the sidebar. |
-| `--sidebar-accent-foreground` | `#e2faee` | `#f1f1ee` | Text on sidebar-accent. |
-| `--sidebar-border` | `#3b5130` | `#2b2b2b` | Dividers in the sidebar. |
-| `--sidebar-ring` | `#acebe0` | `#1da8e7` | Focus outline in the sidebar. |
+| `--sidebar` | `#242424` | `#121212` | The sidebar and the top bar. Charcoal in light mode, near-black in dark. |
+| `--sidebar-foreground` | `#f1f1ee` | `#f1f1ee` | Text and icons on sidebar. |
+| `--sidebar-primary` | `#1da8e7` | `#1da8e7` | The dot on the current page. |
+| `--sidebar-primary-foreground` | `#121212` | `#121212` | Text on sidebar-primary. |
+| `--sidebar-accent` | `#3d3d3d` | `#2b2b2b` | Hovered and current item in the sidebar. |
+| `--sidebar-accent-foreground` | `#f1f1ee` | `#f1f1ee` | Text on sidebar-accent. |
+| `--sidebar-border` | `#3d3d3d` | `#2b2b2b` | Dividers in the sidebar. |
+| `--sidebar-ring` | `#1da8e7` | `#1da8e7` | Focus outline in the sidebar. |
 
 ### Type
 
