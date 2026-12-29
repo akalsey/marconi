@@ -1,6 +1,6 @@
 {
   "name": "marconi",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "private": true,
   "description": "A theme for Basecoat and other shadcn-style kits",
   "license": "MIT",

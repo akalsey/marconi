@@ -1,4 +1,4 @@
-/*! Marconi 0.10.0 | MIT | github.com/akalsey/marconi
+/*! Marconi 0.10.1 | MIT | github.com/akalsey/marconi
     Built by build.mjs from tokens.json and src/marconi.css. Edit those, not this. */
 
 @font-face { font-family: 'Sofia Sans'; src: url('./fonts/SofiaSans.woff2') format('woff2'); font-weight: 1 1000; font-style: normal; font-display: swap; }
@@ -130,13 +130,13 @@
 }
 
 [data-app='amber'] { --primary: #96560a; --primary-foreground: #ffffff; --ring: #96560a; --card: #f9f5f0; --muted: #f6f0e9; --secondary: #f0e7dd; --accent: #f0e7dd; --lead: #96560a; --lead-foreground: #ffffff; --sidebar-primary: #e3a24c; --sidebar-ring: #e3a24c; }
-.dark[data-app='amber'] { --primary: #e3a24c; --primary-foreground: #121212; --ring: #e3a24c; --lead: #96560a; --lead-foreground: #ffffff; --sidebar-primary: #e3a24c; --sidebar-ring: #e3a24c; }
+.dark[data-app='amber'] { --primary: #e3a24c; --primary-foreground: #121212; --ring: #e3a24c; --card: #242424; --muted: #2b2b2b; --secondary: #353535; --accent: #353535; --lead: #96560a; --lead-foreground: #ffffff; --sidebar-primary: #e3a24c; --sidebar-ring: #e3a24c; }
 [data-app='teal'] { --primary: #0b6e65; --primary-foreground: #ffffff; --ring: #0b6e65; --card: #f0f6f6; --muted: #e9f2f1; --secondary: #ddebe9; --accent: #ddebe9; --lead: #0b6e65; --lead-foreground: #ffffff; --sidebar-primary: #3cc0ae; --sidebar-ring: #3cc0ae; }
-.dark[data-app='teal'] { --primary: #3cc0ae; --primary-foreground: #121212; --ring: #3cc0ae; --lead: #0b6e65; --lead-foreground: #ffffff; --sidebar-primary: #3cc0ae; --sidebar-ring: #3cc0ae; }
+.dark[data-app='teal'] { --primary: #3cc0ae; --primary-foreground: #121212; --ring: #3cc0ae; --card: #242424; --muted: #2b2b2b; --secondary: #353535; --accent: #353535; --lead: #0b6e65; --lead-foreground: #ffffff; --sidebar-primary: #3cc0ae; --sidebar-ring: #3cc0ae; }
 [data-app='plum'] { --primary: #771999; --primary-foreground: #ffffff; --ring: #771999; --card: #f7f1f9; --muted: #f3eaf6; --secondary: #ecdff1; --accent: #ecdff1; --lead: #771999; --lead-foreground: #ffffff; --sidebar-primary: #cb93e6; --sidebar-ring: #cb93e6; }
-.dark[data-app='plum'] { --primary: #cb93e6; --primary-foreground: #121212; --ring: #cb93e6; --lead: #771999; --lead-foreground: #ffffff; --sidebar-primary: #cb93e6; --sidebar-ring: #cb93e6; }
+.dark[data-app='plum'] { --primary: #cb93e6; --primary-foreground: #121212; --ring: #cb93e6; --card: #242424; --muted: #2b2b2b; --secondary: #353535; --accent: #353535; --lead: #771999; --lead-foreground: #ffffff; --sidebar-primary: #cb93e6; --sidebar-ring: #cb93e6; }
 [data-app='green'] { --primary: #3d6b1e; --primary-foreground: #ffffff; --ring: #3d6b1e; --card: #f3f6f2; --muted: #eef2eb; --secondary: #e4eae0; --accent: #e4eae0; --lead: #3d6b1e; --lead-foreground: #ffffff; --sidebar-primary: #8dc56b; --sidebar-ring: #8dc56b; }
-.dark[data-app='green'] { --primary: #8dc56b; --primary-foreground: #121212; --ring: #8dc56b; --lead: #3d6b1e; --lead-foreground: #ffffff; --sidebar-primary: #8dc56b; --sidebar-ring: #8dc56b; }
+.dark[data-app='green'] { --primary: #8dc56b; --primary-foreground: #121212; --ring: #8dc56b; --card: #242424; --muted: #2b2b2b; --secondary: #353535; --accent: #353535; --lead: #3d6b1e; --lead-foreground: #ffffff; --sidebar-primary: #8dc56b; --sidebar-ring: #8dc56b; }
 
 /* The hand-written half of Marconi. Values live in tokens.json; use its variables here.
    After an edit, run npm run build. */

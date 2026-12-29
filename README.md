@@ -9,8 +9,8 @@ Building an app with it? Read [docs.md](docs.md).
 Load Basecoat, then Marconi. From jsDelivr, pinned to a version:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/akalsey/marconi@v0.10.0/marconi.css">
-<script src="https://cdn.jsdelivr.net/gh/akalsey/marconi@v0.10.0/marconi.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/akalsey/marconi@v0.10.1/marconi.css">
+<script src="https://cdn.jsdelivr.net/gh/akalsey/marconi@v0.10.1/marconi.js"></script>
 ```
 
 Or copy `marconi.css`, `marconi.js` and `fonts/` into the app, side by side. With Tailwind, import it after Basecoat:

@@ -82,7 +82,8 @@ const css = [
     ...themed('light'),
   ]),
   block('.dark', ['color-scheme: dark;', ...themed('dark')]),
-  apps.slice(1).map(app => ['light', 'dark'].map(theme => `${theme === 'dark' ? '.dark' : ''}[data-app='${app.name}'] { ${Object.entries(appColors(app, theme)).map(([k, v]) => `--${k}: ${v};`).join(' ')} }\n`).join('')).join(''),
+  // .dark and [data-app] weigh the same, so the dark block must reset everything the light one sets.
+  apps.slice(1).map(app => ['light', 'dark'].map(theme => `${theme === 'dark' ? '.dark' : ''}[data-app='${app.name}'] { ${Object.keys(appColors(app, 'light')).map(k => `--${k}: ${appColors(app, theme)[k] ?? color(theme, k)};`).join(' ')} }\n`).join('')).join(''),
   read('src/marconi.css'),
 ].join('\n');
 
